@@ -1,0 +1,906 @@
+/* ==========================================================================
+   BRUNETTE The Hair Studio & Barbershop - Editorial Offers & VIP Club
+   Quiet Luxury Privileges Architecture & Clean Visual Hierarchy
+   ========================================================================== */
+
+/* --- ABOVE THE FOLD: FEATURED PRIVILEGE SPLIT --- */
+.promo-hero {
+  padding-top: 2.75rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+@media (min-width: 992px) {
+  .promo-hero {
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+}
+
+.featured-privilege-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .featured-privilege-split {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 4.5rem;
+  }
+}
+
+.featured-privilege-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.featured-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.featured-title .italic {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.featured-lead {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin-bottom: 2rem;
+}
+
+.featured-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 2.75rem;
+  padding: 1.25rem 0;
+  margin-bottom: 2rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+}
+
+.featured-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.featured-spec-item.promo-coupon-box {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  width: auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.3rem;
+}
+
+.featured-spec-item.promo-coupon-box:hover {
+  background-color: transparent;
+}
+
+.featured-spec-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.featured-spec-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.inline-code-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.promo-coupon-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.btn-copy-action {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-ui);
+}
+
+.btn-copy-action:hover {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.btn-copy-action.copied {
+  background-color: #2E7D32 !important;
+  color: #FFFFFF !important;
+  border-color: #2E7D32 !important;
+}
+
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.featured-privilege-media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+@media (min-width: 992px) {
+  .featured-privilege-media {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+.featured-privilege-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-privilege-media:hover img {
+  transform: scale(1.04);
+}
+
+/* --- SEASONAL PRIVILEGES GRID --- */
+.promo-section-header {
+  margin-bottom: 3rem;
+}
+
+.promo-vouchers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .promo-vouchers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .promo-vouchers-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.promo-voucher-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition-ui);
+}
+
+.promo-voucher-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.voucher-portrait-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-surface-elevated);
+}
+
+.voucher-portrait-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.promo-voucher-card:hover .voucher-portrait-media img {
+  transform: scale(1.045);
+}
+
+.voucher-media-tag {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: rgba(33, 26, 23, 0.78);
+  color: #FAF6F0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.voucher-card-body {
+  padding: 1.35rem 1.4rem 0.85rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.voucher-card-footer {
+  padding: 0 1.4rem 1.35rem 1.4rem;
+  margin-top: auto;
+}
+
+.voucher-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.voucher-claim-btn {
+  flex: 1;
+  text-align: center;
+  justify-content: center;
+}
+
+.promo-sk-btn {
+  flex-shrink: 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-ui);
+}
+
+.promo-sk-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background-color: var(--accent-soft);
+}
+
+/* Strict 4-Part Eye-Scan Hierarchy */
+.voucher-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.voucher-benefit {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.4;
+  margin-bottom: 0.65rem;
+}
+
+.voucher-validity {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+}
+
+.inline-code-bar,
+.inline-code-bar.promo-coupon-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  padding: 0.85rem 0;
+  gap: 0.75rem;
+}
+
+.inline-code-bar.promo-coupon-box:hover {
+  background-color: transparent;
+  border-top-color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.inline-code-bar .promo-coupon-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.voucher-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: auto;
+}
+
+/* Minimalist Inline Accordion for Syarat & Ketentuan */
+.terms-accordion {
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+}
+
+.terms-accordion-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.terms-accordion-btn:hover,
+.terms-accordion-btn[aria-expanded="true"] {
+  color: var(--text-primary);
+}
+
+.terms-accordion-btn i {
+  font-size: 0.72rem;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.terms-accordion-btn[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+.terms-accordion-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.terms-accordion-panel.is-open {
+  max-height: 260px;
+  opacity: 1;
+}
+
+.terms-list-inline {
+  list-style: none;
+  padding: 0.75rem 0 0 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.terms-list-inline li {
+  position: relative;
+  padding-left: 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.terms-list-inline li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* --- VIP BRUNETTE CLUB SECTION (3-TIER DARK SUBSCRIPTION SHOWCASE) --- */
+.vip-club-section {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+}
+
+.vip-club-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.5rem auto;
+}
+
+.vip-title-highlight {
+  color: var(--accent);
+}
+
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  margin-top: 1.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+}
+
+.billing-btn {
+  padding: 0.45rem 1.2rem;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-ui);
+}
+
+.billing-btn.active {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.membership-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .membership-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+  }
+}
+
+.membership-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 2.25rem 1.9rem 2.75rem 1.9rem;
+  background: linear-gradient(180deg, #171412 0%, #0E0C0B 100%);
+  color: #FAF6F0;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.membership-card:hover {
+  transform: translateY(-4px);
+}
+
+.membership-card--silver {
+  background: linear-gradient(180deg, #191B1E 0%, #101114 100%);
+  border: 1px solid rgba(208, 216, 226, 0.24);
+}
+
+.tier-silver-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 88%, rgba(212, 220, 232, 0.34) 0%, rgba(168, 178, 192, 0.14) 38%, transparent 72%);
+  pointer-events: none;
+}
+
+.membership-card--black {
+  background: linear-gradient(180deg, #141211 0%, #090807 100%);
+  border: 1px solid rgba(214, 190, 155, 0.22);
+}
+
+.tier-black-diamond-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%);
+  background-position: 18px 0, 18px 0, 0 0, 0 0;
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 62%, transparent 92%);
+  mask-image: radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 62%, transparent 92%);
+  pointer-events: none;
+}
+
+.tier-card-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.membership-card--featured {
+  background: linear-gradient(180deg, #1B1712 0%, #100D0A 100%);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  padding: 2.75rem 2rem 3.25rem 2rem;
+}
+
+@media (min-width: 992px) {
+  .membership-card--featured {
+    transform: scale(1.03);
+    z-index: 2;
+  }
+  .membership-card--featured:hover {
+    transform: scale(1.03) translateY(-4px);
+  }
+}
+
+.tier-featured-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 88%, rgba(212, 175, 55, 0.44) 0%, rgba(185, 139, 62, 0.18) 38%, transparent 72%);
+  pointer-events: none;
+}
+
+.tier-featured-content {
+  position: relative;
+  z-index: 1;
+}
+
+.tier-icon-badge {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 1.25rem auto;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #E7DFD3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.tier-icon-badge--silver {
+  background: radial-gradient(circle at 70% 30%, rgba(220, 228, 238, 0.32), rgba(255, 255, 255, 0.07));
+  border-color: rgba(210, 218, 228, 0.42);
+  color: #E2E8F0;
+}
+
+.tier-icon-badge--glow {
+  background: radial-gradient(circle at 70% 30%, rgba(240, 200, 96, 0.42), rgba(212, 175, 55, 0.12));
+  border-color: rgba(235, 195, 92, 0.52);
+  color: #F4CE6A;
+}
+
+.tier-icon-badge--black {
+  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #FAF6F0;
+}
+
+.tier-name {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #FAF6F0;
+  margin-bottom: 0.45rem;
+}
+
+.tier-subdesc {
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(250, 246, 240, 0.68);
+  max-width: 30ch;
+  margin: 0 auto 1.4rem auto;
+}
+
+.tier-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.tier-price-val {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.tier-price-unit {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 240, 0.62);
+}
+
+.tier-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.72rem 1.1rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FAF6F0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  transition: var(--transition-ui);
+}
+
+.tier-cta-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.tier-cta-btn--featured {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(185, 139, 62, 0.14) 100%);
+  border-color: rgba(235, 195, 92, 0.48);
+}
+
+.tier-cta-btn--featured:hover {
+  background: #D4AF37;
+  color: #1A1412;
+  border-color: #D4AF37;
+}
+
+.tier-list-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(250, 246, 240, 0.5);
+  margin-bottom: 0.8rem;
+}
+
+.tier-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.tier-features li {
+  position: relative;
+  padding-left: 1.45rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(250, 246, 240, 0.86);
+}
+
+.tier-features li::before {
+  content: '\f058';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 0.85rem;
+  color: #D6BE9B;
+}
+
+.tier-floating-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.tier-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F3E8D7;
+}
+
+.tier-plus-badge {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #080706;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FAF6F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  text-decoration: none;
+  z-index: 2;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.tier-plus-badge:hover {
+  transform: scale(1.1);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* 3 Numbered Highlights Below Membership */
+.membership-highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .membership-highlights {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.highlight-num {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.highlight-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.highlight-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* --- COMPARISON TABLE ACCORDION --- */
+.membership-compare-section {
+  margin-top: 3.5rem;
+  text-align: center;
+}
+
+.compare-toggle-btn {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.75rem 1.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: var(--transition-ui);
+}
+
+.compare-toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.compare-toggle-btn i {
+  font-size: 0.78rem;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.compare-table-wrapper {
+  margin-top: 1.75rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  display: none;
+}
+
+.compare-table-wrapper.active {
+  display: block;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 600px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.875rem;
+}
+
+.compare-table th {
+  background-color: var(--bg-surface-elevated);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.compare-table th:first-child {
+  width: 34%;
+}
+
+.compare-table th:not(:first-child),
+.compare-table td:not(:first-child) {
+  text-align: center;
+}
+
+/* --- CONCIERGE DISCREET CLOSING NOTE --- */
+.promo-concierge-note {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-bottom: 1rem;
+}
+
+.promo-concierge-note p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 0.85rem;
+}
+
+.concierge-text-link {
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: var(--transition-ui);
+}
+
+.concierge-text-link:hover {
+  border-bottom-color: var(--accent);
+}

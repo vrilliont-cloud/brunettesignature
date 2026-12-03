@@ -1,0 +1,1512 @@
+/* ==========================================================================
+   BRUNETTE The Hair Studio & Barbershop - Reservation & Checkout Stylesheet
+   ========================================================================== */
+
+/* Specific styles for AI Diagnostic, Location Selection & Year-End Calendar */
+.ai-diag-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.photo-upload-zone {
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  background-color: var(--bg-primary);
+  cursor: pointer;
+  transition: var(--transition-ui);
+  position: relative;
+}
+
+.photo-upload-zone:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-hover);
+}
+
+.photo-upload-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+}
+
+.preview-box {
+  display: none;
+  margin-top: 1rem;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: var(--shadow-md);
+}
+
+.preview-box img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.preview-remove-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(33, 26, 23, 0.85);
+  color: #FFFFFF;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.ai-calc-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Location Picker Cards */
+.location-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.location-card {
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  background-color: var(--bg-primary);
+  cursor: pointer;
+  transition: var(--transition-ui);
+  position: relative;
+  text-align: left;
+}
+
+.location-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.location-card.selected {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Year-End Calendar Widget */
+.calendar-widget {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.cal-nav-btn {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: var(--transition-ui);
+}
+
+.cal-nav-btn:hover {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.cal-grid-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.cal-day-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0.4rem 0;
+  text-transform: uppercase;
+}
+
+.cal-date-cell {
+  padding: 0.65rem 0.2rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--transition-ui);
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-date-cell:hover:not(.disabled) {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.cal-date-cell.selected {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.cal-date-cell.disabled {
+  color: var(--text-muted);
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.cal-date-cell.closed-monday {
+  color: #E74C3C;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   STEP 5: ASYMMETRIC 2-COLUMN CHECKOUT & QRIS PAYMENT
+   ========================================================================== */
+.container-booking {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.booking-wizard-card {
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .checkout-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.25rem;
+  }
+}
+
+.checkout-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.checkout-block {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.checkout-block:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.checkout-block-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.3rem 0;
+}
+
+.checkout-block-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.15rem 0;
+}
+
+.checkout-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .checkout-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Step 1 Service Preview Image */
+.service-card-preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+}
+
+.service-card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-select-card:hover .service-card-preview img {
+  transform: scale(1.04);
+}
+
+/* Printable Studio Payment Receipt */
+.booking-receipt-sheet {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #booking-receipt-sheet,
+  #booking-receipt-sheet * {
+    visibility: visible !important;
+  }
+  #booking-receipt-sheet {
+    display: block !important;
+    position: fixed;
+    left: 50%;
+    top: 24px;
+    transform: translateX(-50%);
+    width: 340px;
+    padding: 20px;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    border: 1px solid #CCCCCC;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .receipt-brand {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .receipt-divider {
+    border-top: 1px dashed #666666;
+    margin: 10px 0;
+  }
+  .receipt-rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .receipt-rows strong {
+    text-align: right;
+  }
+  .receipt-footer-note {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+}
+
+/* Exclusive Payment Scheme Options (Lunas vs DP) */
+.scheme-options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .scheme-options-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.scheme-card {
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  background-color: var(--bg-primary);
+  cursor: pointer;
+  transition: var(--transition-ui);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  text-align: left;
+}
+
+.scheme-card:hover {
+  border-color: var(--accent);
+}
+
+.scheme-card.selected {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.scheme-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.scheme-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.scheme-radio-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-primary);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scheme-card.selected .scheme-radio-circle,
+.payment-method-item.selected .scheme-radio-circle {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+
+.scheme-card.selected .scheme-radio-circle::after,
+.payment-method-item.selected .scheme-radio-circle::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-contrast);
+}
+
+.scheme-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scheme-amount {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scheme-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.dp-sub-panel {
+  display: none;
+  margin-top: 0.85rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.dp-sub-panel.visible {
+  display: block;
+}
+
+.dp-rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dp-rate-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dp-rate-buttons {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.dp-rate-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: var(--transition-ui);
+}
+
+.dp-rate-btn:hover {
+  border-color: var(--accent);
+}
+
+.dp-rate-btn.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.dp-split-note {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Payment Method Accordion */
+.payment-methods-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+.payment-method-item {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.payment-method-item:last-child {
+  border-bottom: none;
+}
+
+.payment-method-trigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 0.95rem 1.25rem;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.payment-method-trigger:hover {
+  background-color: var(--bg-surface);
+}
+
+.payment-method-item.selected .payment-method-trigger {
+  background-color: var(--accent-soft);
+}
+
+.payment-method-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.payment-method-name {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+}
+
+.payment-method-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.payment-method-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.payment-method-body {
+  display: none;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  font-size: 0.85rem;
+}
+
+.payment-method-item.selected .payment-method-body {
+  display: block;
+}
+
+/* QRIS Interactive Scan & Download Box */
+.qris-pay-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .qris-pay-box {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 1.5rem;
+  }
+}
+
+.qris-canvas-frame {
+  flex-shrink: 0;
+  width: 196px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.qris-canvas-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qris-info-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.qris-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.bank-va-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.bank-va-btn {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-ui);
+}
+
+.bank-va-btn:hover {
+  border-color: var(--accent);
+}
+
+.bank-va-btn.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.card-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.card-input-full {
+  grid-column: 1 / -1;
+}
+
+.checkout-policy-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.15rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.checkout-policy-box strong {
+  color: var(--text-primary);
+}
+
+.checkout-error-alert {
+  display: none;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #9B3B31;
+  background-color: rgba(155, 59, 49, 0.1);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.checkout-error-alert.visible {
+  display: block;
+}
+
+/* Sticky Right Sidebar Summary */
+.checkout-sidebar {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 960px) {
+  .checkout-sidebar {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.checkout-sidebar-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-bottom: 1rem;
+  margin: 0 0 1.25rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.25rem;
+}
+
+.sidebar-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 0.86rem;
+}
+
+.sidebar-meta-label {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.sidebar-meta-val {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-billing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-billing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.sidebar-due-now {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.sidebar-due-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.sidebar-due-amount {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-balance-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   STEP 6: RESERVATION CONFIRMATION STATUS VIEW
+   ========================================================================== */
+.confirmation-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.confirmation-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.confirm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  margin-bottom: 0.65rem;
+}
+
+.confirm-code-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.confirm-code-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  display: block;
+}
+
+.confirm-code-val {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-copy-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confirm-copy-btn:hover {
+  border-color: var(--accent);
+}
+
+.confirm-payment-banner {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-pay-col-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.confirm-pay-col-val {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.conf-qris-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.confirm-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+.confirm-detail-item span {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.confirm-detail-item strong {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.arrival-instructions {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.arrival-instructions h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+}
+
+.arrival-steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.arrival-steps-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.arrival-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wizard-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SIMPLE ANIMATED SEGMENTED PILL PROGRESS BAR (BOOKING WIZARD)
+   ========================================================================== */
+.wizard-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+}
+
+.wizard-progress-count {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.wizard-progress-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wizard-steps {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px !important;
+  margin-bottom: 2.25rem !important;
+  padding: 0 !important;
+}
+
+.wizard-steps::before {
+  display: none !important;
+}
+
+.wizard-step-node {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch !important;
+  cursor: pointer;
+}
+
+.wizard-step-node .step-circle {
+  width: 100% !important;
+  height: 10px !important;
+  border-radius: 999px !important;
+  background-color: var(--bg-surface-elevated) !important;
+  border: none !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+
+.wizard-step-node:hover .step-circle {
+  transform: scaleY(1.25);
+}
+
+.wizard-step-node .step-circle::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent));
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wizard-step-node.completed .step-circle::after {
+  width: 100%;
+}
+
+.wizard-step-node.active .step-circle::after {
+  width: 62%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent), var(--accent-hover));
+  background-size: 200% 100%;
+  animation: progressShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ==========================================================================
+   RECEIPT PRINTER MODAL (SHOWN ON INTERACTION)
+   ========================================================================== */
+.receipt-printer-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+
+.receipt-printer-modal.open {
+  display: flex;
+}
+
+.receipt-printer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 11, 10, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.receipt-printer-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+}
+
+.receipt-printer-root {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.receipt-printer-output {
+  position: relative;
+  z-index: 20;
+  margin: -14px auto 0 auto;
+  width: 86%;
+  max-width: 344px;
+  overflow: hidden;
+  padding: 0 4px 18px;
+}
+
+.receipt-printer-machine {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #2b2a29 0%, #1e1d1c 100%);
+  padding: 12px 12px 26px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.receipt-printer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 10px;
+}
+
+.printer-brand-square {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e4e4e7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.printer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.printer-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: #3f3f46;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.printer-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.receipt-printer-screen {
+  border-radius: 14px;
+  background: #141413;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.8);
+  color: #f4f4f5;
+}
+
+.printer-screen-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.printer-screen-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.printer-screen-sub {
+  font-size: 0.78rem;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+.printer-screen-amount-col {
+  text-align: right;
+}
+
+.printer-screen-total-label {
+  display: block;
+  font-size: 0.72rem;
+  color: #a1a1aa;
+}
+
+.printer-screen-total-val {
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.receipt-paper-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.receipt-brand-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #18181b;
+  line-height: 1.1;
+}
+
+.receipt-brand-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.receipt-paper-actions {
+  margin-top: 16px;
+}
+
+@media print {
+  .receipt-printer-modal {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+  .receipt-printer-backdrop,
+  .receipt-paper-actions {
+    display: none !important;
+  }
+}
+
+.receipt-printer-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6d3d1;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.receipt-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #22c55e;
+}
+
+.receipt-printer-root[data-stage="processing"] .receipt-status-icon,
+.receipt-printer-root[data-stage="printing"] .receipt-status-icon {
+  color: #d4b48c;
+}
+
+.receipt-printer-slot {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 12px;
+  height: 8px;
+  border-radius: 4px;
+  background: #090807;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.receipt-printer-output {
+  position: relative;
+  z-index: 20;
+  margin-top: -14px;
+  width: calc(86% + 24px);
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 12px 18px;
+}
+
+.receipt-printer-feed {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.receipt-printer-root[data-stage="processing"] .receipt-printer-feed {
+  opacity: 0;
+  transform: translateY(calc(-100% + 2px));
+}
+
+.receipt-printer-root[data-stage="printing"] .receipt-printer-feed {
+  animation: receiptSteppedFeed 1.75s linear forwards;
+}
+
+@keyframes receiptSteppedFeed {
+  0% { transform: translateY(calc(-100% + 2px)); }
+  7.5%, 10.5% { transform: translateY(-91%); }
+  18%, 21% { transform: translateY(-81%); }
+  28.5%, 31.5% { transform: translateY(-70%); }
+  39%, 42% { transform: translateY(-58%); }
+  49.5%, 52.5% { transform: translateY(-45%); }
+  60%, 63% { transform: translateY(-32%); }
+  70.5%, 73.5% { transform: translateY(-20%); }
+  81%, 84% { transform: translateY(-10%); }
+  91.5%, 94.5% { transform: translateY(-3%); }
+  100% { transform: translateY(0%); }
+}
+
+.receipt-printer-paper {
+  display: block !important;
+  background: #fdfcf9 !important;
+  color: #18181b !important;
+  padding: 24px 20px 30px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 4px),
+    97.5% 100%, 95% calc(100% - 4px), 92.5% 100%, 90% calc(100% - 4px),
+    87.5% 100%, 85% calc(100% - 4px), 82.5% 100%, 80% calc(100% - 4px),
+    77.5% 100%, 75% calc(100% - 4px), 72.5% 100%, 70% calc(100% - 4px),
+    67.5% 100%, 65% calc(100% - 4px), 62.5% 100%, 60% calc(100% - 4px),
+    57.5% 100%, 55% calc(100% - 4px), 52.5% 100%, 50% calc(100% - 4px),
+    47.5% 100%, 45% calc(100% - 4px), 42.5% 100%, 40% calc(100% - 4px),
+    37.5% 100%, 35% calc(100% - 4px), 32.5% 100%, 30% calc(100% - 4px),
+    27.5% 100%, 25% calc(100% - 4px), 22.5% 100%, 20% calc(100% - 4px),
+    17.5% 100%, 15% calc(100% - 4px), 12.5% 100%, 10% calc(100% - 4px),
+    7.5% 100%, 5% calc(100% - 4px), 2.5% 100%, 0 calc(100% - 4px)
+  );
+}
+
+.receipt-printer-paper .receipt-brand {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.receipt-printer-paper .receipt-divider {
+  border-top: 1px dashed #a1a1aa;
+  margin: 12px 0;
+}
+
+.receipt-printer-paper .receipt-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+.receipt-printer-paper .receipt-footer-note {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #52525b;
+  line-height: 1.5;
+}
+
+@media print {
+  .receipt-printer-machine,
+  .booking-rating-widget {
+    display: none !important;
+  }
+  .receipt-printer-output {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .receipt-printer-paper {
+    box-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   5-STAR BOOKING RATING WIDGET
+   ========================================================================== */
+.booking-rating-widget {
+  margin-top: 2.25rem;
+  padding: 1.75rem 2rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.booking-rating-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.booking-rating-head h3 {
+  font-size: 1.15rem;
+  margin: 0 0 4px 0;
+}
+
+.booking-rating-head p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.booking-stars-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-star-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.booking-star-btn:hover,
+.booking-star-btn.active {
+  color: #f59e0b;
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  transform: translateY(-2px);
+}
+
+.booking-rating-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.booking-rating-saved {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .booking-rating-form {
+    grid-template-columns: 1fr;
+  }
+}
