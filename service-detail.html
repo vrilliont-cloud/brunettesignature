@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="warm-cream">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Layanan | BRUNETTE The Hair Studio by Fery</title>
+  <meta name="description" content="Detail formula pewarnaan, estimasi durasi, galeri hasil, ulasan klien, dan reservasi langsung di Brunette Studio Malang.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/service-detail.css">
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo-brand" aria-label="Brunette Hair Studio Homepage">
+        <span class="brand-title">BRUNETTE</span>
+        <span class="brand-sub">The Hair Studio by Fery</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">Filosofi</a></li>
+        <li><a href="index.html#pricelist" class="nav-link">Pricelist</a></li>
+        <li><a href="schedule.html" class="nav-link">Jadwal</a></li>
+        <li><a href="index.html#location" class="nav-link">Lokasi</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+            <span>Galeri &amp; Promo</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem;"></i>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="gallery.html" class="nav-dropdown-item active"><span>Portofolio Galeri</span></a>
+            <a href="promo.html" class="nav-dropdown-item"><span>Promo &amp; Penawaran</span></a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="theme-nav-dropdown">
+          <button type="button" class="theme-btn-trigger" id="theme-btn-trigger" aria-label="Ganti Tema Warna">
+            <span class="theme-dot" id="current-theme-dot"></span>
+            <span id="current-theme-label">Warm</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </button>
+          <div class="theme-menu" id="theme-menu">
+            <button type="button" class="theme-menu-item active" data-set-theme="warm-cream">
+              <span class="dot-preview" style="background-color: #F3E8D7;"></span>
+              <span>Warm</span>
+            </button>
+            <button type="button" class="theme-menu-item" data-set-theme="dark-espresso">
+              <span class="dot-preview" style="background-color: #211A17;"></span>
+              <span>Dark</span>
+            </button>
+            <button type="button" class="theme-menu-item" data-set-theme="clean-minimalist">
+              <span class="dot-preview" style="background-color: #F5B0B0;"></span>
+              <span>Clean</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="account.html" class="btn btn-secondary btn-sm" title="Portal Klien">
+          <span>Akun</span>
+        </a>
+        <a href="booking.html" class="btn btn-primary btn-sm">
+          <span>Reservasi</span>
+        </a>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Buka Menu Navigasi">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE OFF-CANVAS DRAWER -->
+  <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
+  <aside class="mobile-drawer" id="mobile-drawer">
+    <div>
+      <div class="drawer-header">
+        <div class="logo-brand">
+          <span class="brand-title" style="font-size: 1.25rem;">BRUNETTE</span>
+          <span class="brand-sub">The Hair Studio</span>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Tutup Menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <ul class="drawer-nav-list">
+        <li><a href="index.html" class="drawer-nav-link">Home</a></li>
+        <li><a href="index.html#about" class="drawer-nav-link">Filosofi</a></li>
+        <li><a href="index.html#pricelist" class="drawer-nav-link">Pricelist</a></li>
+        <li><a href="schedule.html" class="drawer-nav-link">Jadwal</a></li>
+        <li><a href="index.html#location" class="drawer-nav-link">Lokasi</a></li>
+        <li class="drawer-accordion">
+          <button type="button" class="drawer-accordion-trigger">
+            <span>Galeri &amp; Promo</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i>
+          </button>
+          <div class="drawer-accordion-menu">
+            <a href="gallery.html" class="drawer-nav-link active">Portofolio Galeri</a>
+            <a href="promo.html" class="drawer-nav-link">Promo &amp; Penawaran</a>
+          </div>
+        </li>
+        <li><a href="auth.html" class="drawer-nav-link">Akun / Login</a></li>
+      </ul>
+      <div class="drawer-theme-section">
+        <span class="drawer-theme-label">Pilih Tema Studio:</span>
+        <div class="theme-chips">
+          <button type="button" class="theme-chip active" data-set-theme="warm-cream">
+            <span class="dot-preview" style="background-color: #F3E8D7; width: 10px; height: 10px;"></span>
+            <span>Warm</span>
+          </button>
+          <button type="button" class="theme-chip" data-set-theme="dark-espresso">
+            <span class="dot-preview" style="background-color: #211A17; width: 10px; height: 10px;"></span>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-chip" data-set-theme="clean-minimalist">
+            <span class="dot-preview" style="background-color: #F5B0B0; width: 10px; height: 10px;"></span>
+            <span>Clean</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="detail-page-main">
+    <div class="container">
+      <!-- Breadcrumb + Unique Service ID Badge -->
+      <div class="detail-breadcrumb-bar">
+        <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <a href="gallery.html">Galeri</a>
+          <span>/</span>
+          <span class="crumb-current" id="detail-crumb-title">Memuat Layanan...</span>
+        </nav>
+        <div class="service-id-badge" id="detail-service-id-badge">
+          <i class="fa-solid fa-fingerprint"></i>
+          <span id="detail-service-id-text">#BRN-BAL-01</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Service Detail Showcase -->
+      <section class="detail-hero-grid">
+        <div class="detail-gallery-col">
+          <div class="detail-main-photo-wrap">
+            <img id="detail-main-image" src="images/ba-balayage-after.jpg" alt="Hasil Layanan Brunette Studio">
+            <span class="detail-photo-badge" id="detail-photo-label">Hasil Akhir Studio</span>
+          </div>
+          <div class="detail-thumbs-tray" id="detail-thumbs-tray">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="detail-info-col">
+          <div class="detail-title-group">
+            <span class="detail-category-label" id="detail-category">Signature Coloring</span>
+            <h1 class="detail-title" id="detail-title">Caramel French Balayage</h1>
+            <div class="detail-price-row">
+              <span class="detail-price" id="detail-price">Rp 1.450.000</span>
+              <span class="detail-price-note">Sudah termasuk Olaplex Bond Care &amp; Styling</span>
+            </div>
+          </div>
+
+          <div class="detail-panel-card" id="panel-description">
+            <button type="button" class="detail-panel-toggle" data-toggle-panel="panel-description">
+              <span>Deskripsi Layanan</span>
+              <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <div class="detail-panel-body" id="detail-description">
+              Teknik hand-painted balayage lembut yang menghasilkan gradasi warna hangat menyatu alami dari akar hingga ujung rambut tanpa garis patah saat rambut tumbuh.
+            </div>
+          </div>
+
+          <div class="detail-notes-block">
+            <h3>Formula &amp; Karakteristik Utama</h3>
+            <div class="detail-notes-chips" id="detail-notes-chips">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="detail-cta-row">
+            <a id="btn-detail-tryon" href="color-studio.html?style=long-layered" class="btn btn-outline">
+              <i class="fa-solid fa-palette"></i>
+              <span>Coba Gaya Virtual</span>
+            </a>
+            <a id="btn-detail-book" href="booking.html" class="btn btn-primary">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Booking Layanan Ini</span>
+            </a>
+          </div>
+
+          <div class="detail-panel-card" id="panel-session">
+            <button type="button" class="detail-panel-toggle" data-toggle-panel="panel-session">
+              <span>Informasi Sesi &amp; Garansi Studio</span>
+              <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <div class="detail-panel-body">
+              <div class="detail-meta-grid">
+                <div class="detail-meta-item">
+                  <div class="detail-meta-icon"><i class="fa-regular fa-clock"></i></div>
+                  <div class="detail-meta-text">
+                    <small>Estimasi Durasi</small>
+                    <strong id="detail-duration">3.5 - 4.5 Jam</strong>
+                  </div>
+                </div>
+                <div class="detail-meta-item">
+                  <div class="detail-meta-icon"><i class="fa-solid fa-user-tie"></i></div>
+                  <div class="detail-meta-text">
+                    <small>Master Stylist</small>
+                    <strong id="detail-stylist">Fery</strong>
+                  </div>
+                </div>
+                <div class="detail-meta-item">
+                  <div class="detail-meta-icon"><i class="fa-solid fa-location-dot"></i></div>
+                  <div class="detail-meta-text">
+                    <small>Lokasi Studio</small>
+                    <strong id="detail-location">Kedawung, Malang</strong>
+                  </div>
+                </div>
+                <div class="detail-meta-item">
+                  <div class="detail-meta-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div class="detail-meta-text">
+                    <small>Garansi Tone</small>
+                    <strong>7 Hari Touch-Up Gratis</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rating & Reviews -->
+      <section class="detail-reviews-section">
+        <h2 class="section-heading-sm">Rating &amp; Ulasan Klien</h2>
+        <div class="reviews-summary-grid">
+          <div class="rating-big-score">
+            <div class="rating-score-line">
+              <span class="rating-score-num" id="detail-rating-score">5.0</span>
+              <span class="rating-score-max">/5</span>
+            </div>
+            <span class="rating-count-label" id="detail-review-count">(Ulasan Klien Studio)</span>
+          </div>
+
+          <div class="rating-bars-list">
+            <div class="rating-bar-row">
+              <span class="rating-bar-label"><i class="fa-solid fa-star"></i> 5</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 92%;"></div></div>
+            </div>
+            <div class="rating-bar-row">
+              <span class="rating-bar-label"><i class="fa-solid fa-star"></i> 4</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 8%;"></div></div>
+            </div>
+            <div class="rating-bar-row">
+              <span class="rating-bar-label"><i class="fa-solid fa-star"></i> 3</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 0%;"></div></div>
+            </div>
+            <div class="rating-bar-row">
+              <span class="rating-bar-label"><i class="fa-solid fa-star"></i> 2</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 0%;"></div></div>
+            </div>
+            <div class="rating-bar-row">
+              <span class="rating-bar-label"><i class="fa-solid fa-star"></i> 1</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="review-cta-box">
+            <h4>Bagikan Pengalaman Anda</h4>
+            <p>Sudah pernah mencoba layanan ini di Brunette Studio?</p>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-write-review">Tulis Ulasan Klien</button>
+          </div>
+        </div>
+
+        <div class="reviews-cards-grid" id="detail-reviews-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Related Services Grid -->
+      <section class="related-services-section">
+        <h2 class="related-heading-center">Layanan Lainnya yang Mungkin Anda Suka</h2>
+        <div class="related-services-grid" id="related-services-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="border-top: 1px solid var(--border-subtle); padding: 36px 0; text-align: center; color: var(--text-muted); font-size: 0.88rem;">
+    <div class="container">
+      <p style="margin: 0;">&copy; 2026 BRUNETTE The Hair Studio by Fery &middot; Kedawung, Malang. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const SERVICES = {
+        'balayage-1': {
+          id: 'balayage-1',
+          code: '#BRN-BAL-01',
+          category: 'Signature Coloring',
+          title: 'Caramel French Balayage',
+          price: 'Rp 1.450.000',
+          serviceName: 'Signature Balayage & Glossing',
+          stylist: 'Fery',
+          duration: '3.5 - 4.5 Jam',
+          location: 'Kedawung, Malang',
+          tryonStyle: 'long-layered',
+          rating: '5.0',
+          reviewCount: 48,
+          description: 'Teknik hand-painted balayage khas Brunette Studio yang menciptakan dimensi caramel hangat menyatu mulus dari akar rambut. Diformulasikan bersama Olaplex No.1 & No.2 untuk menjaga elastisitas batang rambut tetap lembut dan berkilau.',
+          notes: ['Low Ammonia', 'Olaplex Bond Care', 'Smooth Root Melt', 'Caramel Gloss', 'Tahan 4-6 Bulan', 'Cocok Kulit Sawo Matang'],
+          gallery: [
+            { src: 'images/ba-balayage-after.jpg', label: 'Hasil Akhir Studio' },
+            { src: 'images/ba-balayage-before.jpg', label: 'Kondisi Sebelum Treatment' },
+            { src: 'images/about-coloring-craft.jpg', label: 'Proses Aplikasi Pewarnaan' }
+          ],
+          reviews: [
+            { initials: 'NA', name: 'Nadia Aurelia', date: '2 minggu lalu', text: 'Gradasi caramel-nya halus sekali dan sama sekali tidak terasa kering setelah bleaching. Sudah 2 bulan tumbuh tetap rapi.' },
+            { initials: 'RP', name: 'Rania Putri', date: '1 bulan lalu', text: 'Mas Fery detail banget konsultasi tone yang cocok sama warna kulitku. Studio nyaman dan pengerjaannya telaten.' }
+          ]
+        },
+        'ash-brown-1': {
+          id: 'ash-brown-1',
+          code: '#BRN-ASH-02',
+          category: 'Rich Tone Coloring',
+          title: 'Smoky Cool Ash Brown',
+          price: 'Rp 850.000',
+          serviceName: 'Rich Ash Brown & Tone Lock',
+          stylist: 'Aris',
+          duration: '2 Jam',
+          location: 'Kedawung, Malang',
+          tryonStyle: 'butterfly-cut',
+          rating: '4.9',
+          reviewCount: 36,
+          description: 'Pewarnaan ash brown bernuansa dingin dengan formula anti-brassiness untuk menetralkan pantulan oranye pada rambut Asia. Dilengkapi Tone Lock treatment agar warna dingin bertahan lebih lama dan tampak elegan di dalam maupun luar ruangan.',
+          notes: ['Anti-Brass Formula', 'Tone Lock Serum', 'Cool Matte Finish', 'Minim Bleaching', 'Ramah Rambut Virgin'],
+          gallery: [
+            { src: 'images/ba-cool-ash-after.jpg', label: 'Hasil Akhir Studio' },
+            { src: 'images/ba-cool-ash-before.jpg', label: 'Kondisi Sebelum Treatment' },
+            { src: 'images/gallery-consultation-studio.jpg', label: 'Sesi Konsultasi Warna' }
+          ],
+          reviews: [
+            { initials: 'DK', name: 'Dinda Kartika', date: '1 minggu lalu', text: 'Akhirnya dapat warna ash brown yang nggak luntur jadi kekuningan. Hasilnya kalem dan terlihat sehat.' },
+            { initials: 'SL', name: 'Sinta Larasati', date: '3 minggu lalu', text: 'Pengerjaan cepat tapi rapi, rambut terasa jauh lebih halus setelah dikunci toner-nya.' }
+          ]
+        },
+        'babylights-1': {
+          id: 'babylights-1',
+          code: '#BRN-BAB-03',
+          category: 'Dimensional Highlight',
+          title: 'Golden Sun-Kissed Babylights',
+          price: 'Rp 1.250.000',
+          serviceName: 'Signature Balayage & Glossing',
+          stylist: 'Fery',
+          duration: '3 - 4 Jam',
+          location: 'Kedawung, Malang',
+          tryonStyle: 'soft-waves',
+          rating: '5.0',
+          reviewCount: 41,
+          description: 'Micro-highlights super tipis yang meniru kilau alami rambut terkena sinar matahari. Memberikan ilusi rambut lebih bervolume dan bertekstur lembut tanpa kontras highlight yang terlalu mencolok.',
+          notes: ['Micro-Foil Technique', 'Sun-Kissed Glow', 'Volume Illusion', 'Ammonia-Free Toner', 'Low Maintenance'],
+          gallery: [
+            { src: 'images/ba-balayage-after.jpg', label: 'Hasil Akhir Studio' },
+            { src: 'images/about-coloring-craft.jpg', label: 'Proses Pewarnaan Detail' },
+            { src: 'images/stylist-fery.jpg', label: 'Master Colorist Fery' }
+          ],
+          reviews: [
+            { initials: 'AM', name: 'Alina Maharani', date: '5 hari lalu', text: 'Highlight-nya tipis dan natural banget, pas di-wave kelihatan dimensi rambutnya hidup.' },
+            { initials: 'VN', name: 'Vina Natalia', date: '1 bulan lalu', text: 'Cocok buat yang baru pertama kali coba warna terang tapi tidak mau terlalu mencolok.' }
+          ]
+        },
+        'keratin-1': {
+          id: 'keratin-1',
+          code: '#BRN-KER-04',
+          category: 'Hair Repair & Smoothing',
+          title: 'Brazilian Keratin Glass Shine',
+          price: 'Rp 950.000',
+          serviceName: 'Brazilian Keratin Liquid Gold',
+          stylist: 'Maya',
+          duration: '2.5 - 3 Jam',
+          location: 'Kedawung, Malang',
+          tryonStyle: 'straight-hair',
+          rating: '4.9',
+          reviewCount: 52,
+          description: 'Perawatan keratin intensif bebas formalin untuk menjinakkan rambut mengembang, kusut, dan rusak akibat proses kimia sebelumnya. Mengembalikan kilau kaca (glass shine) tanpa membuat rambut terasa lepek.',
+          notes: ['Formalin-Free', 'Glass Hair Shine', 'Anti-Frizz 4 Bulan', 'Aman untuk Rambut Diwarnai', 'Deep Cuticle Seal'],
+          gallery: [
+            { src: 'images/about-coloring-craft.jpg', label: 'Hasil Akhir Glass Shine' },
+            { src: 'images/stylist-maya.jpg', label: 'Treatment Specialist Maya' },
+            { src: 'images/ba-balayage-after.jpg', label: 'Tekstur Halus Berkilau' }
+          ],
+          reviews: [
+            { initials: 'TW', name: 'Tania Wijaya', date: '4 hari lalu', text: 'Rambutku yang tadinya ngembang banget langsung jatuh rapi dan gampang disisir setelah bangun tidur.' },
+            { initials: 'CL', name: 'Clarissa Lin', date: '2 minggu lalu', text: 'Nggak perih di mata sama sekali, wanginya lembut, dan hasilnya berkilau alami.' }
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get('id');
+      const current = SERVICES[requestedId] || SERVICES['balayage-1'];
+
+      document.title = current.title + ' (' + current.code + ') | BRUNETTE Studio';
+      document.getElementById('detail-crumb-title').textContent = current.title;
+      document.getElementById('detail-service-id-text').textContent = current.code;
+      document.getElementById('detail-category').textContent = current.category;
+      document.getElementById('detail-title').textContent = current.title;
+      document.getElementById('detail-price').textContent = current.price;
+      document.getElementById('detail-description').textContent = current.description;
+      document.getElementById('detail-duration').textContent = current.duration;
+      document.getElementById('detail-stylist').textContent = current.stylist;
+      document.getElementById('detail-location').textContent = current.location;
+
+      const STORAGE_REVIEWS_KEY = 'brunette_service_reviews_' + current.id;
+      function loadSavedReviews() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_REVIEWS_KEY) || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+      function saveReviews(list) {
+        localStorage.setItem(STORAGE_REVIEWS_KEY, JSON.stringify(list));
+      }
+
+      const tryOnLink = document.getElementById('btn-detail-tryon');
+      tryOnLink.href = 'color-studio.html?style=' + encodeURIComponent(current.tryonStyle);
+
+      const bookLink = document.getElementById('btn-detail-book');
+      bookLink.href = 'booking.html?ref=gallery&styleId=' + encodeURIComponent(current.id)
+        + '&styleTitle=' + encodeURIComponent(current.title)
+        + '&service=' + encodeURIComponent(current.serviceName)
+        + '&stylist=' + encodeURIComponent(current.stylist)
+        + '&price=' + encodeURIComponent(current.price);
+
+      // Render Formula Notes
+      const notesEl = document.getElementById('detail-notes-chips');
+      notesEl.innerHTML = current.notes.map(n => '<span class="detail-note-chip">' + n + '</span>').join('');
+
+      // Render Gallery Main Image & 3 Thumbnails
+      const mainImg = document.getElementById('detail-main-image');
+      const photoLabel = document.getElementById('detail-photo-label');
+      const thumbsTray = document.getElementById('detail-thumbs-tray');
+
+      function setMainPhoto(index) {
+        const item = current.gallery[index];
+        if (!item) return;
+        mainImg.src = item.src;
+        mainImg.alt = current.title + ' - ' + item.label;
+        photoLabel.textContent = item.label;
+        thumbsTray.querySelectorAll('.detail-thumb-btn').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === index);
+        });
+      }
+
+      thumbsTray.innerHTML = current.gallery.map((g, idx) =>
+        '<button type="button" class="detail-thumb-btn' + (idx === 0 ? ' active' : '') + '" data-thumb-index="' + idx + '" aria-label="' + g.label + '">' +
+        '<img src="' + g.src + '" alt="' + g.label + '">' +
+        '</button>'
+      ).join('');
+
+      thumbsTray.addEventListener('click', (e) => {
+        const btn = e.target.closest('.detail-thumb-btn');
+        if (!btn) return;
+        setMainPhoto(Number(btn.dataset.thumbIndex));
+      });
+      setMainPhoto(0);
+
+      // Collapsible Panels
+      document.querySelectorAll('[data-toggle-panel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.dataset.togglePanel);
+          if (panel) panel.classList.toggle('collapsed');
+        });
+      });
+
+      // Reviews (curated + local submissions)
+      const reviewsGrid = document.getElementById('detail-reviews-grid');
+      const ratingScoreEl = document.getElementById('detail-rating-score');
+      const reviewCountEl = document.getElementById('detail-review-count');
+      if (ratingScoreEl) ratingScoreEl.textContent = current.rating || '5.0';
+      let activeReviews = [...loadSavedReviews(), ...(current.reviews || [])];
+
+      function renderReviews(list) {
+        if (reviewCountEl) {
+          reviewCountEl.textContent = '(' + (current.reviewCount + loadSavedReviews().length) + ' Ulasan Klien)';
+        }
+        reviewsGrid.innerHTML = list.map(r =>
+          '<article class="review-card">' +
+            '<div class="review-card-head">' +
+              '<div class="reviewer-meta">' +
+                '<div class="reviewer-avatar">' + r.initials + '</div>' +
+                '<div>' +
+                  '<div class="reviewer-name">' + r.name + '</div>' +
+                  '<div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="review-date">' + r.date + '</span>' +
+            '</div>' +
+            '<p class="review-body">' + r.text + '</p>' +
+          '</article>'
+        ).join('');
+      }
+      renderReviews(activeReviews);
+
+      // Write Review Prompt
+      document.getElementById('btn-write-review').addEventListener('click', async () => {
+        if (window.BrunetteDialog && typeof window.BrunetteDialog.prompt === 'function') {
+          const text = await window.BrunetteDialog.prompt({
+            title: 'Tulis Ulasan untuk ' + current.title,
+            message: 'Bagikan kesan Anda setelah mencoba layanan ini:',
+            placeholder: 'Contoh: Hasil warna lembut dan stylist sangat teliti...'
+          });
+          if (text && text.trim()) {
+            const newReview = {
+              initials: 'KL',
+              name: 'Klien Studio',
+              date: 'Baru saja',
+              text: text.trim()
+            };
+            const savedOnly = loadSavedReviews();
+            savedOnly.unshift(newReview);
+            saveReviews(savedOnly);
+            activeReviews.unshift(newReview);
+            renderReviews(activeReviews);
+            if (window.BrunetteToast) {
+              window.BrunetteToast.show('Terima kasih! Ulasan Anda telah ditambahkan.', 'success');
+            }
+          }
+        } else if (window.BrunetteToast) {
+          window.BrunetteToast.show('Fitur ulasan tersedia untuk klien yang telah login.', 'info');
+        }
+      });
+
+      // Related Services
+      const relatedGrid = document.getElementById('related-services-grid');
+      const relatedList = Object.values(SERVICES).filter(s => s.id !== current.id);
+      const cardsHtml = relatedList.map(s =>
+        '<a href="service-detail.html?id=' + encodeURIComponent(s.id) + '" class="related-service-card">' +
+          '<div class="related-card-img"><img src="' + s.gallery[0].src + '" alt="' + s.title + '"></div>' +
+          '<div class="related-card-body">' +
+            '<span class="related-card-id">' + s.code + '</span>' +
+            '<h3 class="related-card-title">' + s.title + '</h3>' +
+            '<div class="related-card-meta">' +
+              '<span class="related-card-price">' + s.price + '</span>' +
+              '<span class="related-card-rating">' + s.duration + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</a>'
+      ).join('') +
+      '<a href="color-studio.html" class="related-service-card">' +
+        '<div class="related-card-img"><img src="images/gallery-consultation-studio.jpg" alt="Color Studio AI"></div>' +
+        '<div class="related-card-body">' +
+          '<span class="related-card-id">#BRN-AI-TRY</span>' +
+          '<h3 class="related-card-title">Virtual Color Try-On Studio</h3>' +
+          '<div class="related-card-meta">' +
+            '<span class="related-card-price">Gratis</span>' +
+            '<span class="related-card-rating"><i class="fa-solid fa-palette"></i> Simulasi</span>' +
+          '</div>' +
+        '</div>' +
+      '</a>';
+
+      relatedGrid.innerHTML = cardsHtml;
+    })();
+  </script>
+</body>
+</html>
