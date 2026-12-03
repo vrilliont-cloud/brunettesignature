@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="warm-cream">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun | BRUNETTE The Hair Studio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/register.css">
+  <script>
+    (function() {
+      const t = localStorage.getItem('brunette_theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="auth-simple-page">
+
+  <div class="auth-split-container">
+    <div class="auth-form-pane">
+      <a href="index.html" class="auth-back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Beranda</span>
+      </a>
+
+      <div class="auth-shell auth-shell--wide">
+        <main class="auth-simple-card">
+          <div class="auth-card-head">
+            <h1 class="auth-brand-mark">BRUNETTE</h1>
+            <p class="auth-card-subtitle">Buat Akun Member Baru</p>
+          </div>
+
+          <form id="client-register-form">
+            <div class="input-group">
+              <label for="reg-name">Nama Lengkap</label>
+              <input type="text" id="reg-name" class="input-minimal" placeholder="Nama lengkap Anda" required>
+            </div>
+
+            <div class="auth-two-col">
+              <div class="input-group">
+                <label for="reg-phone">No. WhatsApp</label>
+                <input type="tel" id="reg-phone" class="input-minimal" placeholder="08xxxxxxxxxx" required>
+              </div>
+              <div class="input-group">
+                <label for="reg-branch">Cabang Utama</label>
+                <select id="reg-branch" class="input-minimal">
+                  <option value="kedawung">Kedawung (Salon)</option>
+                  <option value="sigura-gura">Sigura-gura (Barber)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="reg-email">Alamat Email</label>
+              <input type="email" id="reg-email" class="input-minimal" placeholder="nama@domain.com" required>
+            </div>
+
+            <div class="input-group">
+              <label for="reg-pwd">Kata Sandi</label>
+              <div class="input-wrapper">
+                <input type="password" id="reg-pwd" class="input-minimal input-minimal--pwd" placeholder="Minimal 6 karakter" required>
+                <button type="button" class="pwd-toggle-btn" aria-label="Tampilkan atau sembunyikan kata sandi" onclick="window.togglePwd('reg-pwd', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="reg-error-msg" class="auth-error-alert" role="alert">
+              <span id="reg-error-text">Terjadi kesalahan pendaftaran.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit-btn">Daftar Sekarang</button>
+          </form>
+
+          <div class="auth-card-footer">
+            <div>Sudah punya akun? <a href="auth.html">Masuk</a></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <aside class="auth-visual-pane" aria-label="Brunette Membership Showcase">
+      <img src="images/auth-studio-showcase.jpg" alt="Brunette Studio Membership" class="auth-visual-img">
+      <div class="auth-visual-scrim" aria-hidden="true"></div>
+      <div class="auth-visual-top-badge">
+        <div class="auth-laurel-row">
+          <i class="fa-solid fa-award"></i>
+          <span>VIP Member Club</span>
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div class="auth-laurel-sub">Nikmati privilege &amp; reservasi prioritas</div>
+      </div>
+      <div class="auth-visual-stats">
+        <div>
+          <span class="auth-vstat-num">1.800+</span>
+          <span class="auth-vstat-label">Transformasi</span>
+        </div>
+        <div>
+          <span class="auth-vstat-num">4.9 / 5</span>
+          <span class="auth-vstat-label">Google Rating</span>
+        </div>
+        <div>
+          <span class="auth-vstat-num">20%</span>
+          <span class="auth-vstat-label">Birthday Privilege</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    window.togglePwd = function(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerHTML = '<i class="fa-regular fa-eye-slash"></i>';
+      } else {
+        input.type = 'password';
+        btn.innerHTML = '<i class="fa-regular fa-eye"></i>';
+      }
+    };
+
+    document.getElementById('client-register-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const branch = document.getElementById('reg-branch').value;
+      const pwd = document.getElementById('reg-pwd').value;
+      const errorBox = document.getElementById('reg-error-msg');
+      const errorText = document.getElementById('reg-error-text');
+
+      if (pwd.length < 6) {
+        errorText.textContent = 'Kata sandi minimal harus 6 karakter.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      const users = window.BrunetteAuth ? window.BrunetteAuth.getRegisteredUsers() : [];
+      const existing = users.find(u =>
+        (u.email && u.email.toLowerCase() === email.toLowerCase()) ||
+        (u.phone && u.phone === phone)
+      );
+
+      if (existing) {
+        errorText.textContent = 'Email atau nomor WhatsApp ini sudah terdaftar. Silakan masuk.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      errorBox.style.display = 'none';
+      const newUser = {
+        id: 'usr_' + Date.now(),
+        name: name,
+        phone: phone,
+        email: email,
+        branch: branch,
+        password: pwd,
+        dob: '',
+        tier: 'Silver Member',
+        avatar: 'images/stylist-maya.jpg',
+        hairHistory: 'Belum ada catatan riwayat kimia.',
+        hairConcern: '',
+        createdAt: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      if (window.BrunetteAuth) {
+        window.BrunetteAuth.saveRegisteredUsers(users);
+        window.BrunetteAuth.setCurrentSession(newUser);
+        window.BrunetteAuth.markWelcomePending(newUser, true);
+      } else {
+        localStorage.setItem('brunette_registered_users', JSON.stringify(users));
+        localStorage.setItem('brunette_client_session', JSON.stringify(newUser));
+      }
+
+      const pendingRedirect = sessionStorage.getItem('redirectAfterLogin');
+      if (pendingRedirect) {
+        sessionStorage.removeItem('redirectAfterLogin');
+        window.location.href = pendingRedirect;
+      } else {
+        window.location.href = 'account.html';
+      }
+    });
+  </script>
+</body>
+</html>

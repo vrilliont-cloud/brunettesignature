@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="warm-cream">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio & Transformasi Rambut | BRUNETTE The Hair Studio by Fery</title>
+  <meta name="description" content="Koleksi karya warna rambut, slider Before/After interaktif 16:9, detail pewarnaan kimia, ulasan klien asli, dan reservasi langsung di Brunette Studio Malang.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       STICKY NAVBAR
+       ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo-brand" aria-label="Brunette Hair Studio Homepage">
+        <span class="brand-title">BRUNETTE</span>
+        <span class="brand-sub">The Hair Studio by Fery</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+                        <!-- Desktop Navigation -->
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link ">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">Filosofi</a></li>
+        <li><a href="index.html#pricelist" class="nav-link">Pricelist</a></li>
+        <li><a href="schedule.html" class="nav-link ">Jadwal</a></li>
+        <li><a href="index.html#location" class="nav-link">Lokasi</a></li>
+
+        <!-- Sub bab: Galeri & Promo -->
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+            <span>Galeri & Promo</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem;"></i>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="gallery.html" class="nav-dropdown-item active">
+              <span>Portofolio Galeri</span>
+            </a>
+            <a href="promo.html" class="nav-dropdown-item ">
+              <span>Promo &amp; Penawaran</span>
+            </a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Nav Actions (Theme Switcher, Account, Booking CTA) -->
+      <div class="nav-actions">
+        <!-- Interactive Theme Dropdown -->
+        <div class="theme-nav-dropdown">
+          <button type="button" class="theme-btn-trigger" id="theme-btn-trigger" aria-label="Ganti Tema Warna">
+            <span class="theme-dot" id="current-theme-dot"></span>
+            <span id="current-theme-label">Warm</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </button>
+          <div class="theme-menu" id="theme-menu">
+            <button type="button" class="theme-menu-item active" data-set-theme="warm-cream">
+              <span class="dot-preview" style="background-color: #F3E8D7;"></span>
+              <span>Warm</span>
+            </button>
+            <button type="button" class="theme-menu-item" data-set-theme="dark-espresso">
+              <span class="dot-preview" style="background-color: #211A17;"></span>
+              <span>Dark</span>
+            </button>
+            <button type="button" class="theme-menu-item" data-set-theme="clean-minimalist">
+              <span class="dot-preview" style="background-color: #F5B0B0;"></span>
+              <span>Clean</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="account.html" class="btn btn-secondary btn-sm" title="Portal Klien">
+          <span>Akun</span>
+        </a>
+
+        <a href="booking.html" class="btn btn-primary btn-sm">
+          <span>Reservasi</span>
+        </a>
+
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Buka Menu Navigasi">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE OFF-CANVAS DRAWER -->
+  <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
+  <aside class="mobile-drawer" id="mobile-drawer">
+    <div>
+      <div class="drawer-header">
+        <div class="logo-brand">
+          <span class="brand-title" style="font-size: 1.25rem;">BRUNETTE</span>
+          <span class="brand-sub">The Hair Studio</span>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Tutup Menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <ul class="drawer-nav-list">
+        <li><a href="index.html" class="drawer-nav-link ">Home</a></li>
+        <li><a href="index.html#about" class="drawer-nav-link">Filosofi</a></li>
+        <li><a href="index.html#pricelist" class="drawer-nav-link">Pricelist</a></li>
+        <li><a href="schedule.html" class="drawer-nav-link ">Jadwal</a></li>
+        <li><a href="index.html#location" class="drawer-nav-link">Lokasi</a></li>
+        
+        <!-- Accordion: Galeri & Promo -->
+        <li class="drawer-accordion">
+          <button type="button" class="drawer-accordion-trigger">
+            <span>Galeri &amp; Promo</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i>
+          </button>
+          <div class="drawer-accordion-menu">
+            <a href="gallery.html" class="drawer-nav-link active">Portofolio Galeri</a>
+            <a href="promo.html" class="drawer-nav-link ">Promo &amp; Penawaran</a>
+          </div>
+        </li>
+
+        <li><a href="auth.html" class="drawer-nav-link">Akun / Login</a></li>
+      </ul>
+
+      <!-- Theme Switcher Chips in Drawer -->
+      <div class="drawer-theme-section">
+        <span class="drawer-theme-label">Pilih Tema Studio:</span>
+        <div class="theme-chips">
+          <button type="button" class="theme-chip active" data-set-theme="warm-cream">
+            <span class="dot-preview" style="background-color: #F3E8D7; width: 10px; height: 10px;"></span>
+            <span>Warm</span>
+          </button>
+          <button type="button" class="theme-chip" data-set-theme="dark-espresso">
+            <span class="dot-preview" style="background-color: #211A17; width: 10px; height: 10px;"></span>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-chip" data-set-theme="clean-minimalist">
+            <span class="dot-preview" style="background-color: #F5B0B0; width: 10px; height: 10px;"></span>
+            <span>Clean</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+      <a href="booking.html" class="btn btn-primary" style="width: 100%; text-align: center;">Booking Jadwal</a>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       PORTFOLIO HERO & SPOTLIGHT SHOWCASE
+       ============================================================ -->
+  <section class="gallery-hero">
+    <div class="container">
+      <div class="section-header">
+        <h1 class="section-title">Portofolio &amp; Detail Transformasi Rambut</h1>
+        <p class="section-desc">Eksplorasi karya French Balayage, Cool Ash Brunette, Dimensional Babylights, dan Keratin Glass Hair dengan komparasi visual Before-After, formula kimia transparan, serta reservasi langsung.</p>
+      </div>
+
+      <!-- FEATURED SPOTLIGHT TRANSFORMATION -->
+      <div class="hero-spotlight-showcase">
+        <div class="spotlight-media-wrap">
+          <span class="spotlight-ribbon">Masterpiece of the Month</span>
+          <!-- Spotlight 16:9 Slider -->
+          <div class="ba-slider-container" id="spotlight-slider">
+            <img src="images/ba-balayage-after.jpg" class="ba-img ba-after" alt="Caramel French Balayage After Lookbook" loading="eager" fetchpriority="high">
+            <div class="ba-before-wrap">
+              <img src="images/ba-balayage-before.jpg" class="ba-img ba-before" alt="Caramel French Balayage Before Lookbook" loading="eager">
+            </div>
+            <div class="ba-handle">
+              <span class="ba-handle-circle"><i class="fa-solid fa-arrows-left-right"></i></span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range-input" aria-label="Geser Perbandingan Before After Caramel French Balayage">
+            <span class="ba-tag ba-tag-before">Before</span>
+            <span class="ba-tag ba-tag-after">After</span>
+            <button type="button" class="ba-zoom-btn" data-zoom-target="balayage-1" aria-label="Perbesar Foto Fullscreen">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="spotlight-info-wrap">
+          <span class="spotlight-tag">Signature Atelier Choice</span>
+          <h2 class="spotlight-title">Caramel French Balayage on Deep Mocha</h2>
+          <div class="spotlight-artisan">
+            Artisan: <strong>Fery (Artistic Director)</strong>
+          </div>
+          <p class="spotlight-desc">
+            Teknik hand-painted French balayage dengan transisi gradasi caramel hangat yang menyatu alami tanpa garis patahan kasar, dilengkapi proteksi ikatan disulfida Olaplex.
+          </p>
+
+          <div class="spotlight-specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Durasi Sesi</span>
+              <span class="spec-value tabular-nums">4 Jam</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Proteksi Batang</span>
+              <span class="spec-value">100% Plex</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Investasi</span>
+              <span class="spec-value spec-value--price tabular-nums">Rp 1.450.000</span>
+            </div>
+          </div>
+
+          <div class="spotlight-actions">
+            <a href="booking.html?ref=gallery&styleId=balayage-1&styleTitle=Caramel+French+Balayage&service=Signature+Balayage+%26+Glossing&stylist=Fery&price=Rp+1.450.000" class="btn btn-primary">Booking Gaya Ini</a>
+            <a href="service-detail.html?id=balayage-1" class="btn btn-outline">Lihat Detail Layanan</a>
+            <button type="button" class="btn btn-outline" data-open-formula="balayage-1">Detail Formula &amp; Proses</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SEARCH & CATEGORY FILTER TOOLBAR
+       ============================================================ -->
+  <section class="gallery-toolbar-section">
+    <div class="container">
+      <div class="search-filter-wrapper">
+        <!-- Live Search Box -->
+        <div class="gallery-search-box">
+          <i class="fa-solid fa-magnifying-glass gallery-search-icon"></i>
+          <input type="text" id="gallery-search-input" class="gallery-search-input" placeholder="Cari gaya rambut, kategori, formula, warna, stylist, atau ulasan..." autocomplete="off">
+          <button type="button" id="gallery-search-clear" class="gallery-search-clear" aria-label="Hapus Pencarian">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Category Tabs (Horizontal Scrollable on Mobile) -->
+        <div class="gallery-filter-scroll-wrap">
+          <div class="gallery-filter" role="tablist">
+            <button type="button" class="tab-btn active" data-gallery-filter="all">Semua Transformasi</button>
+            <button type="button" class="tab-btn" data-gallery-filter="balayage">Balayage &amp; Ombre</button>
+            <button type="button" class="tab-btn" data-gallery-filter="ash-brown">Ash &amp; Espresso</button>
+            <button type="button" class="tab-btn" data-gallery-filter="highlight">Babylights</button>
+            <button type="button" class="tab-btn" data-gallery-filter="treatment">Keratin &amp; Smoothing</button>
+          </div>
+        </div>
+
+        <!-- Meta Bar: Counter, Sort, Reset -->
+        <div class="gallery-meta-bar">
+          <div class="gallery-count-badge">
+            <span id="gallery-count">Menampilkan <strong class="gallery-count-num">4</strong> karya kurasi</span>
+          </div>
+
+          <div class="gallery-meta-actions">
+            <button type="button" id="gallery-clear-filters" class="gallery-clear-btn">Reset Filter</button>
+            <select id="gallery-sort-select" class="gallery-sort-select" aria-label="Urutkan Portofolio">
+              <option value="newest">Urutan: Koleksi Terbaru</option>
+              <option value="rating">Urutan: Rating Tertinggi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRANSFORMATION LOOKBOOK GRID (16:9 SLIDERS)
+       ============================================================ -->
+  <main class="section-padding" style="padding-top: 0;">
+    <div class="container">
+      <div class="gallery-landscape-grid" id="gallery-grid-container">
+
+        <!-- SPECIAL HERO CARD: VIRTUAL COLOR STUDIO (COBA WARNA) -->
+        <article class="gallery-landscape-card color-studio-promo-card" data-category="all" data-rating="5.0" data-id="color-studio-ai" data-search="coba warna virtual studio ai color matcher hair simulator blonde brunette chocolate ash caramel" style="border-color: var(--border-strong);">
+          <div class="ba-slider-container" style="background: #140F0D;">
+            <img src="images/ba-balayage-after.jpg" class="ba-img ba-after" alt="Simulasi Coba Warna Brunette" loading="lazy">
+            <div class="ba-before-wrap" style="clip-path: inset(0 45% 0 0); -webkit-clip-path: inset(0 45% 0 0);">
+              <img src="images/ba-balayage-before.jpg" class="ba-img ba-before" alt="Base Hair Before" loading="lazy">
+            </div>
+            <div class="ba-handle" style="left: 55%;">
+              <span class="ba-handle-circle"><i class="fa-solid fa-arrows-left-right"></i></span>
+            </div>
+            <span class="ba-tag ba-tag-before">Base Alami</span>
+            <span class="ba-tag ba-tag-after">Hasil Pewarnaan</span>
+          </div>
+
+          <div class="card-top-info">
+            <div class="card-title-group">
+              <div class="card-meta-line">
+                <span class="badge">Virtual Color Studio</span>
+              </div>
+              <h2 style="font-size: 1.45rem;">Virtual Hair Color Studio: Coba Warna Rambut</h2>
+            </div>
+            <div class="card-price-badge">Free Try-On</div>
+          </div>
+
+          <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--border-color); padding-top: 1.15rem;">
+            <div style="font-size: 0.82rem; color: var(--text-muted);">
+              18+ Shade Pilihan &amp; Preskripsi Formula
+            </div>
+            <a href="color-studio.html" class="btn btn-primary">Coba Warna Sekarang</a>
+          </div>
+        </article>
+
+        <!-- CARD 1: Caramel French Balayage -->
+        <article class="gallery-landscape-card" data-category="balayage" data-rating="5.0" data-id="balayage-1" data-search="caramel honey french balayage fery parisian bleach olaplex brown cindy dau malang warm mocha signature">
+          <div class="ba-slider-container">
+            <img src="images/ba-balayage-after.jpg" class="ba-img ba-after" alt="Caramel French Balayage After" loading="lazy">
+            <div class="ba-before-wrap">
+              <img src="images/ba-balayage-before.jpg" class="ba-img ba-before" alt="Caramel French Balayage Before" loading="lazy">
+            </div>
+            <div class="ba-handle">
+              <span class="ba-handle-circle"><i class="fa-solid fa-arrows-left-right"></i></span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range-input" aria-label="Geser Perbandingan Before After Caramel French Balayage">
+            <span class="ba-tag ba-tag-before">Before</span>
+            <span class="ba-tag ba-tag-after">After</span>
+            <button type="button" class="ba-zoom-btn" data-zoom-target="balayage-1" aria-label="Perbesar Foto">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <div class="card-top-info">
+            <div class="card-title-group">
+              <div class="card-meta-line">
+                <span class="badge">Balayage Artistry</span>
+                <div class="star-rating">
+                  <strong style="color: var(--text-primary);">5.0</strong>
+                  <span style="color: var(--text-muted); font-size: 0.78rem;">(48 ulasan)</span>
+                </div>
+              </div>
+              <h2>Caramel French Balayage</h2>
+            </div>
+            <div class="card-price-badge tabular-nums">Rp 1.450.000</div>
+          </div>
+
+          <div class="card-actions-row">
+            <div class="card-artisan-info">
+              <span>Artisan: <strong>Fery</strong></span>
+            </div>
+            <div class="card-action-btns">
+              <a href="color-studio.html?style=long-layered" class="btn btn-outline btn-sm">Coba Gaya</a>
+              <a href="service-detail.html?id=balayage-1" class="btn btn-outline btn-sm">Lihat Detail</a>
+              <button type="button" class="btn btn-outline btn-sm" data-open-formula="balayage-1">Detail Formula</button>
+              <a href="booking.html?ref=gallery&styleId=balayage-1&styleTitle=Caramel+French+Balayage&service=Signature+Balayage+%26+Glossing&stylist=Fery&price=Rp+1.450.000" class="btn btn-primary btn-sm">Booking</a>
+            </div>
+          </div>
+
+          <div class="card-disclaimer-note">
+            *Hasil akhir dapat bervariasi sesuai ketebalan, porositas, dan riwayat kimia helai rambut Anda.
+          </div>
+        </article>
+
+        <!-- CARD 2: Smoky Cool Ash Brown -->
+        <article class="gallery-landscape-card" data-category="ash-brown" data-rating="4.9" data-id="ash-brown-1" data-search="smoky cool ash brown aris espresso gloss dingin clarissa sawojajar malang charcoal anti-brass tone lock">
+          <div class="ba-slider-container">
+            <img src="images/ba-cool-ash-after.jpg" class="ba-img ba-after" alt="Smoky Cool Ash Brown After" loading="lazy">
+            <div class="ba-before-wrap">
+              <img src="images/ba-cool-ash-before.jpg" class="ba-img ba-before" alt="Smoky Cool Ash Brown Before" loading="lazy">
+            </div>
+            <div class="ba-handle">
+              <span class="ba-handle-circle"><i class="fa-solid fa-arrows-left-right"></i></span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range-input" aria-label="Geser Perbandingan Before After Smoky Cool Ash Brown">
+            <span class="ba-tag ba-tag-before">Before</span>
+            <span class="ba-tag ba-tag-after">After</span>
+            <button type="button" class="ba-zoom-btn" data-zoom-target="ash-brown-1" aria-label="Perbesar Foto">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <div class="card-top-info">
+            <div class="card-title-group">
+              <div class="card-meta-line">
+                <span class="badge">Tone Perfection</span>
+                <div class="star-rating">
+                  <strong style="color: var(--text-primary);">4.9</strong>
+                  <span style="color: var(--text-muted); font-size: 0.78rem;">(36 ulasan)</span>
+                </div>
+              </div>
+              <h2>Smoky Cool Ash Brown</h2>
+            </div>
+            <div class="card-price-badge tabular-nums">Rp 850.000</div>
+          </div>
+
+          <div class="card-actions-row">
+            <div class="card-artisan-info">
+              <span>Artisan: <strong>Aris</strong></span>
+            </div>
+            <div class="card-action-btns">
+              <a href="color-studio.html?style=butterfly-cut" class="btn btn-outline btn-sm">Coba Gaya</a>
+              <a href="service-detail.html?id=ash-brown-1" class="btn btn-outline btn-sm">Lihat Detail</a>
+              <button type="button" class="btn btn-outline btn-sm" data-open-formula="ash-brown-1">Detail Formula</button>
+              <a href="booking.html?ref=gallery&styleId=ash-brown-1&styleTitle=Smoky+Cool+Ash+Brown&service=Rich+Ash+Brown+%26+Tone+Lock&stylist=Aris&price=Rp+850.000" class="btn btn-primary btn-sm">Booking</a>
+            </div>
+          </div>
+
+          <div class="card-disclaimer-note">
+            *Hasil akhir dapat bervariasi sesuai ketebalan, porositas, dan riwayat kimia helai rambut Anda.
+          </div>
+        </article>
+
+        <!-- CARD 3: Sun-Kissed Golden Babylights -->
+        <article class="gallery-landscape-card" data-category="highlight" data-rating="5.0" data-id="babylights-1" data-search="golden sun-kissed babylights foil halus dimensi fery blonde amanda ijen malang micro-weaving champagne gold">
+          <div class="ba-slider-container">
+            <img src="images/ba-balayage-after.jpg" class="ba-img ba-after" alt="Golden Babylights After" loading="lazy">
+            <div class="ba-before-wrap">
+              <img src="images/ba-balayage-before.jpg" class="ba-img ba-before" alt="Golden Babylights Before" loading="lazy">
+            </div>
+            <div class="ba-handle">
+              <span class="ba-handle-circle"><i class="fa-solid fa-arrows-left-right"></i></span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range-input" aria-label="Geser Perbandingan Before After Sun-Kissed Golden Babylights">
+            <span class="ba-tag ba-tag-before">Before</span>
+            <span class="ba-tag ba-tag-after">After</span>
+            <button type="button" class="ba-zoom-btn" data-zoom-target="babylights-1" aria-label="Perbesar Foto">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <div class="card-top-info">
+            <div class="card-title-group">
+              <div class="card-meta-line">
+                <span class="badge">Dimensional Lights</span>
+                <div class="star-rating">
+                  <strong style="color: var(--text-primary);">5.0</strong>
+                  <span style="color: var(--text-muted); font-size: 0.78rem;">(52 ulasan)</span>
+                </div>
+              </div>
+              <h2>Golden Sun-Kissed Babylights</h2>
+            </div>
+            <div class="card-price-badge tabular-nums">Rp 1.250.000</div>
+          </div>
+
+          <div class="card-actions-row">
+            <div class="card-artisan-info">
+              <span>Artisan: <strong>Fery</strong></span>
+            </div>
+            <div class="card-action-btns">
+              <a href="color-studio.html?style=soft-waves" class="btn btn-outline btn-sm">Coba Gaya</a>
+              <a href="service-detail.html?id=babylights-1" class="btn btn-outline btn-sm">Lihat Detail</a>
+              <button type="button" class="btn btn-outline btn-sm" data-open-formula="babylights-1">Detail Formula</button>
+              <a href="booking.html?ref=gallery&styleId=babylights-1&styleTitle=Golden+Sun-Kissed+Babylights&service=Signature+Balayage+%26+Glossing&stylist=Fery&price=Rp+1.250.000" class="btn btn-primary btn-sm">Booking</a>
+            </div>
+          </div>
+
+          <div class="card-disclaimer-note">
+            *Hasil akhir dapat bervariasi sesuai ketebalan, porositas, dan riwayat kimia helai rambut Anda.
+          </div>
+        </article>
+
+        <!-- CARD 4: Brazilian Keratin Restorative Glass Hair -->
+        <article class="gallery-landscape-card" data-category="treatment" data-rating="4.9" data-id="keratin-1" data-search="brazilian keratin restorative glass hair maya megar rusak lurus lembut rachel blimbing malang formaldehyde-free">
+          <div class="ba-slider-container">
+            <img src="images/stylist-maya.jpg" class="ba-img ba-after" alt="Brazilian Keratin Glass Hair After" loading="lazy">
+            <div class="ba-before-wrap">
+              <img src="images/ba-cool-ash-before.jpg" class="ba-img ba-before" alt="Brazilian Keratin Glass Hair Before" loading="lazy">
+            </div>
+            <div class="ba-handle">
+              <span class="ba-handle-circle"><i class="fa-solid fa-arrows-left-right"></i></span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range-input" aria-label="Geser Perbandingan Before After Brazilian Keratin Glass Hair">
+            <span class="ba-tag ba-tag-before">Before</span>
+            <span class="ba-tag ba-tag-after">After</span>
+            <button type="button" class="ba-zoom-btn" data-zoom-target="keratin-1" aria-label="Perbesar Foto">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+
+          <div class="card-top-info">
+            <div class="card-title-group">
+              <div class="card-meta-line">
+                <span class="badge">Restorative Therapy</span>
+                <div class="star-rating">
+                  <strong style="color: var(--text-primary);">4.9</strong>
+                  <span style="color: var(--text-muted); font-size: 0.78rem;">(64 ulasan)</span>
+                </div>
+              </div>
+              <h2>Brazilian Keratin Glass Shine</h2>
+            </div>
+            <div class="card-price-badge tabular-nums">Rp 950.000</div>
+          </div>
+
+          <div class="card-actions-row">
+            <div class="card-artisan-info">
+              <span>Artisan: <strong>Maya</strong></span>
+            </div>
+            <div class="card-action-btns">
+              <a href="color-studio.html?style=straight-hair" class="btn btn-outline btn-sm">Coba Gaya</a>
+              <a href="service-detail.html?id=keratin-1" class="btn btn-outline btn-sm">Lihat Detail</a>
+              <button type="button" class="btn btn-outline btn-sm" data-open-formula="keratin-1">Detail Formula</button>
+              <a href="booking.html?ref=gallery&styleId=keratin-1&styleTitle=Brazilian+Keratin+Glass+Shine&service=Brazilian+Keratin+Liquid+Gold&stylist=Maya&price=Rp+950.000" class="btn btn-primary btn-sm">Booking</a>
+            </div>
+          </div>
+
+          <div class="card-disclaimer-note">
+            *Hasil akhir dapat bervariasi sesuai ketebalan, porositas, dan riwayat kimia helai rambut Anda.
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       ATELIER PRODUCTS & INSTRUMENTS SECTION
+       ============================================================ -->
+  <section class="section-padding section-alt products-section" id="atelier-products" style="border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Produk &amp; Alat yang Kami Gunakan</h2>
+        <p class="section-desc">Setiap hasil transformasi di atas dikerjakan menggunakan rangkaian produk autentik dan instrumen kalibrasi studio.</p>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-tool-card">
+          <div class="product-tool-visual" aria-hidden="true">
+            <i class="fa-solid fa-flask"></i>
+          </div>
+          <div>
+            <span class="product-tool-brand">Bond Protection System</span>
+            <h3 class="product-tool-name">Olaplex Bond Protector No. 1 &amp; 2</h3>
+          </div>
+          <p class="product-tool-desc">Menyambungkan kembali ikatan disulfida helai rambut selama bleaching &amp; Balayage agar tetap elastis tanpa rapuh.</p>
+        </article>
+
+        <article class="product-tool-card">
+          <div class="product-tool-visual" aria-hidden="true">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <div>
+            <span class="product-tool-brand">Italian Color Pigment</span>
+            <h3 class="product-tool-name">Alfaparf Milano Ammonia-Free</h3>
+          </div>
+          <p class="product-tool-desc">Pewarna berbahan botani dengan micropigment murni untuk tone Ash, Mocha, dan Caramel dingin yang tahan oksidasi.</p>
+        </article>
+
+        <article class="product-tool-card">
+          <div class="product-tool-visual" aria-hidden="true">
+            <i class="fa-solid fa-droplet"></i>
+          </div>
+          <div>
+            <span class="product-tool-brand">Restorative Serum</span>
+            <h3 class="product-tool-name">Brazilian Liquid Gold Keratin</h3>
+          </div>
+          <p class="product-tool-desc">100% formaldehyde-free keratin terhidrolisis dan kolagen sutra untuk menghaluskan rambut megar serta mengunci kilau kaca.</p>
+        </article>
+
+        <article class="product-tool-card">
+          <div class="product-tool-visual" aria-hidden="true">
+            <i class="fa-solid fa-wind"></i>
+          </div>
+          <div>
+            <span class="product-tool-brand">Thermal &amp; Mist Care</span>
+            <h3 class="product-tool-name">Dyson Supersonic &amp; Nano Steamer</h3>
+          </div>
+          <p class="product-tool-desc">Kontrol panas digital mencegah kerusakan kutikula, dipadukan micro-mist uap dingin untuk penyerapan serum secara mendalam.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EDITORIAL TWO-COLUMN CONSULTATION CTA
+       ============================================================ -->
+  <section class="container" style="padding-top: 4.5rem; padding-bottom: 5.5rem;">
+    <div class="consultation-cta-editorial">
+      <div class="cta-editorial-grid">
+        <div class="cta-editorial-img-col">
+          <img src="images/gallery-consultation-studio.jpg" alt="Bespoke Color Consultation at Brunette Studio" loading="lazy">
+        </div>
+        <div class="cta-editorial-content-col">
+          <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.25; margin-bottom: 0.85rem;">
+            Ingin Konsultasikan Warna Impian Anda?
+          </h2>
+          <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 1.25rem;">
+            Bawa foto inspirasi favorit Anda dari lookbook ini ke studio kami. Tim Master Colorist akan menganalisis undertone kulit, kesehatan batang rambut, serta riwayat kimia Anda secara privat.
+          </p>
+
+          <div class="cta-trust-badges">
+            <span class="cta-trust-item">Free Hair Diagnostic</span>
+            <span class="cta-trust-item">100% Plex Protection</span>
+            <span class="cta-trust-item">Transparent Pricing</span>
+          </div>
+
+          <div class="cta-editorial-actions">
+            <a href="booking.html" class="btn btn-primary btn-lg">Jadwalkan Konsultasi Gratis</a>
+            <a href="https://wa.me/6281234567890?text=Halo%20Brunette%20Studio,%20saya%20ingin%20konsultasi%20warna%20rambut" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Chat WhatsApp Colorist</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FORMULA & CHEMICAL SHEET DETAIL MODAL
+       ============================================================ -->
+  <div class="formula-modal-backdrop" id="formula-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-style-title">
+    <div class="formula-modal-card">
+      <div class="formula-modal-header">
+        <div>
+          <span class="badge" id="modal-category-badge" style="margin-bottom: 0.35rem;">Formula Sheet</span>
+          <h3 id="modal-style-title" style="font-family: var(--font-display); font-size: 1.5rem; margin: 0; color: var(--text-primary);">Detail Formula &amp; Pengerjaan</h3>
+          <span id="modal-artisan-badge" style="font-size: 0.825rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">Colorist: Fery</span>
+        </div>
+        <button type="button" class="formula-modal-close" id="formula-modal-close" aria-label="Tutup Detail Formula">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="formula-modal-body">
+        <div class="formula-section-block">
+          <div class="formula-section-title">1. Analisis Kondisi Rambut Awal (Before)</div>
+          <p class="formula-section-desc" id="modal-hair-analysis">
+            Level dasar awal 3.0 (Natural Dark Asian Hair), tekstur tebal dengan kecenderungan kering di ujung helai akibat panas catokan.
+          </p>
+        </div>
+
+        <div class="formula-section-block">
+          <div class="formula-section-title">2. Formula Kimia &amp; Produk Premium Resmi</div>
+          <p class="formula-section-desc" id="modal-chemical-formula">
+            Toner 7.13 Caramel Mocha + Olaplex Bond Protector No.1 &amp; No.2. Teknik neutralizing acidic gloss bath.
+          </p>
+        </div>
+
+        <div class="formula-section-block">
+          <div class="formula-section-title">3. Tahapan Pengerjaan &amp; Teknik Khusus</div>
+          <p class="formula-section-desc" id="modal-work-stages">
+            Teknik lukis manual French V-placement dengan transisi root melt tanpa garis patah. Durasi pengerjaan: 4 jam.
+          </p>
+        </div>
+
+        <div class="formula-section-block">
+          <div class="formula-section-title">4. Rekomendasi Perawatan Rumah (Aftercare)</div>
+          <p class="formula-section-desc" id="modal-aftercare-guide">
+            Gunakan sampo bebas sulfat, masker pelembap caviar 1x seminggu, dan hair thermal protectant sebelum proses styling panas.
+          </p>
+        </div>
+
+        <div class="formula-section-block" style="background-color: var(--accent-soft); border-color: var(--accent);">
+          <div class="formula-section-title" style="color: var(--text-primary);">5. Ulasan Lengkap Klien Terverifikasi</div>
+          <p class="formula-section-desc" id="modal-full-review" style="font-style: italic;">
+            "Rambut asalku hitam pekat kusam, sama Mas Fery dibikin gradasi caramel yang glowing banget tanpa bikin rambut kasar atau pecah-pecah!"
+          </p>
+          <div style="margin-top: 0.5rem; font-size: 0.8rem; font-weight: 600; color: var(--accent);" id="modal-review-client">
+            — Cindy K., Dau Malang (Rating: 5.0)
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-modal-footer">
+        <div>
+          <span style="font-size: 0.78rem; color: var(--text-muted); display: block;">Estimasi Investasi</span>
+          <strong style="font-family: var(--font-display); font-size: 1.35rem; color: var(--accent);" id="modal-price-tag">Rp 1.450.000</strong>
+        </div>
+        <a href="booking.html" class="btn btn-primary" id="modal-book-cta">Booking Gaya Ini</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HIGH-DEFINITION ENLARGED BEFORE-AFTER LIGHTBOX MODAL
+       ============================================================ -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Perbesar Foto Transformasi Before-After">
+    <div class="lightbox-dialog">
+      <!-- Lightbox Header / Controls Toolbar -->
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-badge" id="lightbox-category">Balayage Artistry</span>
+          <h3 class="lightbox-title" id="lightbox-title">Caramel French Balayage</h3>
+          <span class="lightbox-artisan" id="lightbox-artisan">Colorist: Fery</span>
+        </div>
+
+        <div class="lightbox-toolbar">
+          <!-- Zoom Controls -->
+          <div class="lightbox-zoom-group" role="group" aria-label="Kontrol Perbesar Gambar">
+            <button type="button" class="lightbox-tool-btn" id="lightbox-zoom-out" aria-label="Perkecil Zoom" title="Perkecil Zoom (-)">
+              <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </button>
+            <span class="lightbox-zoom-level" id="lightbox-zoom-indicator" aria-live="polite">100%</span>
+            <button type="button" class="lightbox-tool-btn" id="lightbox-zoom-in" aria-label="Perbesar Zoom" title="Perbesar Zoom (+)">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </button>
+            <button type="button" class="lightbox-tool-btn" id="lightbox-zoom-reset" aria-label="Reset Ukuran Normal" title="Reset Ukuran (100%)">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+          </div>
+
+          <!-- Close Button -->
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup Pratinjau">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Selector Tabs -->
+      <div class="lightbox-nav-tabs" role="tablist" aria-label="Mode Tampilan Before-After">
+        <button type="button" class="lightbox-tab-btn active" id="lightbox-mode-slider" role="tab" aria-selected="true">
+          <i class="fa-solid fa-arrows-left-right"></i> Slider Interaktif
+        </button>
+        <button type="button" class="lightbox-tab-btn" id="lightbox-mode-side" role="tab" aria-selected="false">
+          <i class="fa-solid fa-table-columns"></i> Side-by-Side
+        </button>
+        <button type="button" class="lightbox-tab-btn" id="lightbox-mode-after" role="tab" aria-selected="false">
+          <i class="fa-solid fa-eye"></i> Lihat After
+        </button>
+        <button type="button" class="lightbox-tab-btn" id="lightbox-mode-before" role="tab" aria-selected="false">
+          <i class="fa-solid fa-circle-dot"></i> Lihat Before
+        </button>
+      </div>
+
+      <!-- Main Stage / Viewport -->
+      <div class="lightbox-viewport" id="lightbox-viewport">
+        <!-- Interactive Slider View (Enlarged) -->
+        <div class="lightbox-ba-container" id="lightbox-ba-slider">
+          <div class="lightbox-zoom-canvas" id="lightbox-zoom-canvas">
+            <!-- After Image -->
+            <img id="lightbox-img-after" class="lightbox-ba-img" src="" alt="Hasil Akhir After Hair Transformation Brunette">
+            <!-- Before Image in clipping wrap -->
+            <div class="lightbox-ba-before-wrap" id="lightbox-before-wrap">
+              <img id="lightbox-img-before" class="lightbox-ba-img" src="" alt="Kondisi Awal Before Hair Brunette">
+            </div>
+            <!-- Slider Divider Handle -->
+            <div class="lightbox-ba-handle" id="lightbox-handle">
+              <span class="lightbox-handle-circle"><i class="fa-solid fa-arrows-left-right"></i></span>
+            </div>
+            <!-- Badges -->
+            <span class="ba-tag ba-tag-before"><i class="fa-solid fa-circle-dot"></i> BEFORE</span>
+            <span class="ba-tag ba-tag-after"><i class="fa-solid fa-check"></i> AFTER</span>
+          </div>
+          <!-- Slider Range Input -->
+          <input type="range" min="0" max="100" value="50" class="lightbox-ba-range" id="lightbox-range" aria-label="Geser Perbandingan Before After Diperbesar">
+        </div>
+
+        <!-- Side-by-Side View -->
+        <div class="lightbox-side-by-side" id="lightbox-side-container" style="display: none;">
+          <div class="lightbox-side-panel">
+            <span class="ba-tag ba-tag-before"><i class="fa-solid fa-circle-dot"></i> BEFORE</span>
+            <img id="lightbox-side-before" src="" alt="Before Transformation">
+          </div>
+          <div class="lightbox-side-panel">
+            <span class="ba-tag ba-tag-after"><i class="fa-solid fa-check"></i> AFTER</span>
+            <img id="lightbox-side-after" src="" alt="After Transformation">
+          </div>
+        </div>
+      </div>
+
+      <!-- Lightbox Footer -->
+      <div class="lightbox-footer">
+        <div class="lightbox-footer-info">
+          <div class="lightbox-hint"><i class="fa-regular fa-hand-pointer"></i> Geser divider atau klik zoom (+/-) untuk melihat detail helai rambut</div>
+          <div class="lightbox-price" id="lightbox-price">Mulai Rp 1.450.000</div>
+        </div>
+        <div class="lightbox-footer-actions">
+          <a href="booking.html" class="btn btn-primary btn-sm" id="lightbox-booking-btn">
+            <i class="fa-regular fa-calendar-check"></i> Reservasi Gaya Ini
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="logo-brand">
+            <span class="brand-title">BRUNETTE</span>
+            <span class="brand-sub">The Hair Studio by Fery</span>
+          </div>
+          <p class="footer-desc">
+            Atelier rambut di Malang untuk karya warna bernilai estetika tinggi dan perlindungan helai rambut.
+          </p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" class="footer-social-link" aria-label="TikTok" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://wa.me/6281234567890" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="#about">Filosofi</a></li>
+            <li><a href="#pricelist">Daftar Harga</a></li>
+            <li><a href="gallery.html">Portofolio</a></li>
+            <li><a href="schedule.html">Jadwal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="promo.html">Promo &amp; VIP Club</a></li>
+            <li><a href="booking.html">Booking Reservasi</a></li>
+            <li><a href="auth.html">Masuk Akun</a></li>
+            <li><a href="register.html">Daftar Baru</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Kontak &amp; Reservasi</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <span>Jl. Kedawung No. 63, Malang</span>
+            </div>
+            <div class="footer-contact-item">
+              <a href="https://wa.me/6281234567890">+62 812-3456-7890</a>
+            </div>
+            <div class="footer-contact-item">
+              <a href="mailto:hello@brunettestudio.id">hello@brunettestudio.id</a>
+            </div>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-top: 1rem;">Reservasi Diwajibkan H-1</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2025 BRUNETTE The Hair Studio by Fery. All rights reserved.</div>
+        <div>Crafted with passion · Malang, Indonesia</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Brunette%20Hair%20Studio%20by%20Fery,%20saya%20ingin%20konsultasi%20foto%20portofolio" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Hubungi WhatsApp Studio">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 1. DYNAMIC FOOTER YEAR ---
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // --- 2. TRANSFORMATION DATA REPOSITORY ---
+      const TRANSFORMATION_DATA = {
+        'balayage-1': {
+          title: 'Caramel French Balayage',
+          categoryBadge: 'Balayage Artistry',
+          artisan: 'Colorist: Fery (Founder & Artistic Director)',
+          price: 'Rp 1.450.000',
+          serviceName: 'Signature Balayage & Glossing',
+          stylistName: 'Fery',
+          beforeImg: 'images/ba-balayage-before.jpg',
+          afterImg: 'images/ba-balayage-after.jpg',
+          hairAnalysis: 'Level dasar rambut awal 3.0 (Natural Dark Asian Hair), porositas sedang dengan kecenderungan kering di ujung akibat panas catokan styling sebelumnya.',
+          chemicalFormula: 'Formula Toner 7.13 Caramel Mocha + Olaplex Bond Protector No.1 & No.2. Low-ammonia organic base dengan acidic neutralizer untuk mengunci kutikula.',
+          workStages: 'Sectioning diagonal presisi, freehand French V-placement hand-painting, processing 45 menit, bond rebuilding treatment, acidic gloss bath, dan deep caviar conditioning. Durasi total: 4 jam.',
+          aftercareGuide: 'Gunakan sampo bebas sulfat khusus pewarnaan dan masker caviar pelembap seminggu sekali. Hindari air bersuhu panas berlebih saat mencuci rambut.',
+          fullReview: '"Rambut asalku hitam pekat kusam, sama Mas Fery dibikin gradasi caramel yang glowing banget tanpa bikin rambut kasar atau pecah-pecah!"',
+          reviewClient: '— Cindy K., Dau Malang (Rating: 5.0 · Google Maps Verified)'
+        },
+        'ash-brown-1': {
+          title: 'Smoky Cool Ash Brown',
+          categoryBadge: 'Tone Perfection',
+          artisan: 'Colorist: Aris (Senior Colorist)',
+          price: 'Rp 850.000',
+          serviceName: 'Rich Ash Brown & Tone Lock',
+          stylistName: 'Aris',
+          beforeImg: 'images/ba-cool-ash-before.jpg',
+          afterImg: 'images/ba-cool-ash-after.jpg',
+          hairAnalysis: 'Sisa pewarnaan terdahulu yang telah luntur dan memudar menjadi warna kemerahan/oranye karat (level 5 brassy undertone).',
+          chemicalFormula: 'Netralisir undertone merah oranye (Anti-Brass) dengan formula Italia Charcoal Ash 6.11 + serum vitamin asam amino murni 99%.',
+          workStages: 'Pre-cleansing detox batang rambut, aplikasi formula penetralisir dingin dari akar hingga ujung helai, penguncian warna 35 menit, cold rinse finishing. Durasi total: 2 jam.',
+          aftercareGuide: 'Gunakan Blue/Purple toning shampoo 1x per minggu untuk mempertahankan pantulan ash dingin dari kusam atau teroksidasi kembali.',
+          fullReview: '"Paling susah nyari salon di Malang yang bisa bikin ash cokelat dingin tanpa warna karat kemerahan. Mas Aris eksekusinya presisi banget!"',
+          reviewClient: '— Clarissa H., Sawojajar Malang (Rating: 4.9 · Google Maps Verified)'
+        },
+        'babylights-1': {
+          title: 'Golden Sun-Kissed Babylights',
+          categoryBadge: 'Dimensional Lights',
+          artisan: 'Colorist: Fery (Founder & Artistic Director)',
+          price: 'Rp 1.250.000',
+          serviceName: 'Signature Balayage & Glossing',
+          stylistName: 'Fery',
+          beforeImg: 'images/ba-balayage-before.jpg',
+          afterImg: 'images/ba-balayage-after.jpg',
+          hairAnalysis: 'Rambut hitam rata tanpa pantulan dimensi (flat black base level 2.5), tekstur halus yang memerlukan efek volume optikal.',
+          chemicalFormula: 'Teknik micro-weaving foil 1mm, lightener berprotein sutra + Toning gloss Champagne Gold 9.32 dengan pelindung panas argan oil.',
+          workStages: 'Foil weaving presisi 150+ foil sheets, gentle lift 20vol dengan bond protector, acidic toner glossing bath, caviar moisture sealing. Durasi total: 3.5 jam.',
+          aftercareGuide: 'Gunakan leave-in heat protectant spray setiap kali sebelum styling panas, dan hindari klorin kolam renang tanpa pelindung.',
+          fullReview: '"Babylights-nya rapi banget gak kelihatan belang garis-garis kayak salon jadul. Pas di bawah sinar matahari warnanya berkilau elegan!"',
+          reviewClient: '— Amanda Putri, Ijen Malang (Rating: 5.0 · Google Maps Verified)'
+        },
+        'keratin-1': {
+          title: 'Brazilian Keratin Glass Shine',
+          categoryBadge: 'Restorative Therapy',
+          artisan: 'Therapist: Maya (Treatment Therapist)',
+          price: 'Rp 950.000',
+          serviceName: 'Brazilian Keratin Liquid Gold',
+          stylistName: 'Maya',
+          beforeImg: 'images/ba-cool-ash-before.jpg',
+          afterImg: 'images/stylist-maya.jpg',
+          hairAnalysis: 'Rambut rusak, megar, kering berpori akibat catokan harian dan proses kimia berulang tanpa perlindungan ikatan.',
+          chemicalFormula: '100% Formaldehyde-Free hidrolisis keratin organik murni + infusi kolagen sutra & asam hialuronat restorative.',
+          workStages: 'Deep clarifying detox wash, pelapisan keratin mikro helai demi helai, penetrasi micro-mist nano steam, sealing plat titanium temperatur terkontrol. Durasi total: 2.5 jam.',
+          aftercareGuide: 'Hindari mengikat rambut dan keramas selama 48 jam pertama. Selalu gunakan sampo bebas sulfat dan klorin untuk mempertahankan efek lurus berkilau hingga 4 bulan.',
+          fullReview: '"Rambutku tadinya hancur megar akibat catok tiap hari. Setelah di-treatment Mbak Maya, rambut langsung jatuh berkilau seperti kaca tanpa kaku."',
+          reviewClient: '— Rachel V., Blimbing Malang (Rating: 4.9 · Google Maps Verified)'
+        }
+      };
+
+      // --- 3. HARDWARE-ACCELERATED BEFORE/AFTER SLIDER ENGINE ---
+      document.querySelectorAll('.ba-slider-container').forEach(container => {
+        const rangeInput = container.querySelector('.ba-range-input');
+        const beforeWrap = container.querySelector('.ba-before-wrap');
+        const handle = container.querySelector('.ba-handle');
+
+        function updateSlider(val) {
+          const numVal = Math.max(0, Math.min(100, Number(val)));
+          container.style.setProperty('--pos', numVal + '%');
+          if (handle) handle.style.left = numVal + '%';
+          if (beforeWrap) {
+            beforeWrap.style.clipPath = `inset(0 ${100 - numVal}% 0 0)`;
+            beforeWrap.style.webkitClipPath = `inset(0 ${100 - numVal}% 0 0)`;
+          }
+        }
+
+        if (rangeInput) {
+          rangeInput.addEventListener('input', (e) => updateSlider(e.target.value));
+          rangeInput.addEventListener('change', (e) => updateSlider(e.target.value));
+
+          // Keyboard support on slider container
+          container.addEventListener('keydown', (e) => {
+            let current = parseFloat(rangeInput.value) || 50;
+            if (e.key === 'ArrowLeft') {
+              current = Math.max(0, current - 5);
+              rangeInput.value = current;
+              updateSlider(current);
+              e.preventDefault();
+            } else if (e.key === 'ArrowRight') {
+              current = Math.min(100, current + 5);
+              rangeInput.value = current;
+              updateSlider(current);
+              e.preventDefault();
+            } else if (e.key === 'Home') {
+              rangeInput.value = 0;
+              updateSlider(0);
+              e.preventDefault();
+            } else if (e.key === 'End') {
+              rangeInput.value = 100;
+              updateSlider(100);
+              e.preventDefault();
+            }
+          });
+
+          // Touch and pointer dragging support
+          let isDragging = false;
+          function handlePointerMove(e) {
+            if (!isDragging) return;
+            const rect = container.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const x = clientX - rect.left;
+            const percent = (x / rect.width) * 100;
+            const clamped = Math.max(0, Math.min(100, percent));
+            rangeInput.value = clamped;
+            updateSlider(clamped);
+          }
+
+          container.addEventListener('pointerdown', () => { isDragging = true; });
+          window.addEventListener('pointerup', () => { isDragging = false; });
+          window.addEventListener('pointermove', handlePointerMove);
+
+          // Initial position
+          updateSlider(rangeInput.value || 50);
+        }
+      });
+
+      // --- 4. REAL-TIME SEARCH & CATEGORY FILTERING ---
+      const searchInput = document.getElementById('gallery-search-input');
+      const searchClear = document.getElementById('gallery-search-clear');
+      const filterTabs = document.querySelectorAll('.tab-btn[data-gallery-filter]');
+      const cards = document.querySelectorAll('.gallery-landscape-card');
+      const countEl = document.getElementById('gallery-count');
+      const clearBtn = document.getElementById('gallery-clear-filters');
+      const sortSelect = document.getElementById('gallery-sort-select');
+
+      let currentCategory = 'all';
+      let currentQuery = '';
+
+      function applyFilters() {
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          const searchable = (card.getAttribute('data-search') + ' ' + card.innerText).toLowerCase();
+
+          const categoryMatch = (currentCategory === 'all' || category === currentCategory);
+          const searchMatch = (!currentQuery || searchable.includes(currentQuery));
+
+          if (categoryMatch && searchMatch) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        // Update Counter
+        if (countEl) {
+          countEl.innerHTML = `Menampilkan <strong class="gallery-count-num">${visibleCount}</strong> dari ${cards.length} karya kurasi`;
+        }
+
+        // Show/Hide Reset button
+        if (clearBtn) {
+          const isFiltered = (currentCategory !== 'all' || currentQuery !== '');
+          clearBtn.style.display = isFiltered ? 'inline-flex' : 'none';
+        }
+
+        // Show/Hide Search Clear button
+        if (searchClear) {
+          searchClear.style.display = currentQuery ? 'block' : 'none';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          currentQuery = e.target.value.toLowerCase().trim();
+          applyFilters();
+        });
+      }
+
+      if (searchClear) {
+        searchClear.addEventListener('click', () => {
+          searchInput.value = '';
+          currentQuery = '';
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
+      filterTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterTabs.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCategory = btn.getAttribute('data-gallery-filter');
+          applyFilters();
+        });
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          currentCategory = 'all';
+          currentQuery = '';
+          if (searchInput) searchInput.value = '';
+          filterTabs.forEach(b => {
+            if (b.getAttribute('data-gallery-filter') === 'all') b.classList.add('active');
+            else b.classList.remove('active');
+          });
+          applyFilters();
+        });
+      }
+
+      // --- 5. SORTING PORTFOLIO CARDS ---
+      if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+          const container = document.getElementById('gallery-grid-container');
+          if (!container) return;
+          const cardArray = Array.from(cards);
+
+          if (sortSelect.value === 'rating') {
+            cardArray.sort((a, b) => {
+              const rA = parseFloat(a.getAttribute('data-rating') || '0');
+              const rB = parseFloat(b.getAttribute('data-rating') || '0');
+              return rB - rA;
+            });
+          } else {
+            // Newest default order by card ID
+            cardArray.sort((a, b) => {
+              const idA = a.getAttribute('data-id') || '';
+              const idB = b.getAttribute('data-id') || '';
+              return idA.localeCompare(idB);
+            });
+          }
+
+          cardArray.forEach(c => container.appendChild(c));
+        });
+      }
+
+      // --- 6. CHEMICAL SHEET & FORMULA MODAL HANDLER ---
+      const formulaModal = document.getElementById('formula-modal-backdrop');
+      const formulaCloseBtn = document.getElementById('formula-modal-close');
+
+      function openFormulaModal(key) {
+        const data = TRANSFORMATION_DATA[key];
+        if (!data || !formulaModal) return;
+
+        document.getElementById('modal-style-title').textContent = data.title;
+        document.getElementById('modal-category-badge').textContent = data.categoryBadge;
+        document.getElementById('modal-artisan-badge').textContent = data.artisan;
+        document.getElementById('modal-hair-analysis').textContent = data.hairAnalysis;
+        document.getElementById('modal-chemical-formula').textContent = data.chemicalFormula;
+        document.getElementById('modal-work-stages').textContent = data.workStages;
+        document.getElementById('modal-aftercare-guide').textContent = data.aftercareGuide;
+        document.getElementById('modal-full-review').textContent = data.fullReview;
+        document.getElementById('modal-review-client').textContent = data.reviewClient;
+        document.getElementById('modal-price-tag').textContent = data.price;
+
+        const bookBtn = document.getElementById('modal-book-cta');
+        if (bookBtn) {
+          bookBtn.href = `booking.html?ref=gallery&styleId=${key}&styleTitle=${encodeURIComponent(data.title)}&service=${encodeURIComponent(data.serviceName)}&stylist=${encodeURIComponent(data.stylistName)}&price=${encodeURIComponent(data.price)}`;
+        }
+
+        formulaModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeFormulaModal() {
+        if (!formulaModal) return;
+        formulaModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-formula]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const key = btn.getAttribute('data-open-formula');
+          openFormulaModal(key);
+        });
+      });
+
+      if (formulaCloseBtn) {
+        formulaCloseBtn.addEventListener('click', closeFormulaModal);
+      }
+
+      if (formulaModal) {
+        formulaModal.addEventListener('click', (e) => {
+          if (e.target === formulaModal) closeFormulaModal();
+        });
+      }
+
+      // --- 7. HIGH DEFINITION ENLARGED BEFORE-AFTER LIGHTBOX ENGINE ---
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxCategory = document.getElementById('lightbox-category');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxArtisan = document.getElementById('lightbox-artisan');
+      const lightboxPrice = document.getElementById('lightbox-price');
+      const lightboxBookingBtn = document.getElementById('lightbox-booking-btn');
+
+      const lightboxZoomOut = document.getElementById('lightbox-zoom-out');
+      const lightboxZoomIn = document.getElementById('lightbox-zoom-in');
+      const lightboxZoomReset = document.getElementById('lightbox-zoom-reset');
+      const lightboxZoomIndicator = document.getElementById('lightbox-zoom-indicator');
+      const lightboxZoomCanvas = document.getElementById('lightbox-zoom-canvas');
+
+      const lightboxBaSlider = document.getElementById('lightbox-ba-slider');
+      const lightboxBeforeWrap = document.getElementById('lightbox-before-wrap');
+      const lightboxHandle = document.getElementById('lightbox-handle');
+      const lightboxRange = document.getElementById('lightbox-range');
+      const lightboxImgAfter = document.getElementById('lightbox-img-after');
+      const lightboxImgBefore = document.getElementById('lightbox-img-before');
+
+      const lightboxSideContainer = document.getElementById('lightbox-side-container');
+      const lightboxSideBefore = document.getElementById('lightbox-side-before');
+      const lightboxSideAfter = document.getElementById('lightbox-side-after');
+
+      const modeBtnSlider = document.getElementById('lightbox-mode-slider');
+      const modeBtnSide = document.getElementById('lightbox-mode-side');
+      const modeBtnAfter = document.getElementById('lightbox-mode-after');
+      const modeBtnBefore = document.getElementById('lightbox-mode-before');
+
+      let currentLightboxData = null;
+      const ZOOM_LEVELS = [1, 1.35, 1.75, 2.25, 3.0, 4.0];
+      let currentZoomIdx = 0;
+      let panX = 0;
+      let panY = 0;
+      let isPanning = false;
+      let panStartX = 0;
+      let panStartY = 0;
+
+      function updateZoom(newIdx, resetPan = false) {
+        currentZoomIdx = Math.max(0, Math.min(ZOOM_LEVELS.length - 1, newIdx));
+        const zoom = ZOOM_LEVELS[currentZoomIdx];
+        if (resetPan || zoom === 1) {
+          panX = 0;
+          panY = 0;
+        }
+
+        if (lightboxZoomCanvas) {
+          lightboxZoomCanvas.style.setProperty('--lightbox-zoom', zoom);
+          lightboxZoomCanvas.style.setProperty('--pan-x', `${panX}px`);
+          lightboxZoomCanvas.style.setProperty('--pan-y', `${panY}px`);
+          if (zoom > 1) {
+            lightboxZoomCanvas.classList.add('is-zoomed');
+          } else {
+            lightboxZoomCanvas.classList.remove('is-zoomed');
+          }
+        }
+
+        if (lightboxZoomIndicator) {
+          lightboxZoomIndicator.textContent = `${Math.round(zoom * 100)}%`;
+        }
+      }
+
+      function updateLightboxSlider(val) {
+        const numVal = Math.max(0, Math.min(100, Number(val)));
+        if (lightboxBaSlider) lightboxBaSlider.style.setProperty('--pos', `${numVal}%`);
+        if (lightboxHandle) lightboxHandle.style.left = `${numVal}%`;
+        if (lightboxBeforeWrap) {
+          lightboxBeforeWrap.style.clipPath = `inset(0 ${100 - numVal}% 0 0)`;
+          lightboxBeforeWrap.style.webkitClipPath = `inset(0 ${100 - numVal}% 0 0)`;
+        }
+      }
+
+      function setComparisonMode(mode) {
+        [modeBtnSlider, modeBtnSide, modeBtnAfter, modeBtnBefore].forEach(btn => {
+          if (btn) btn.classList.remove('active');
+        });
+
+        if (mode === 'side') {
+          if (modeBtnSide) modeBtnSide.classList.add('active');
+          if (lightboxBaSlider) lightboxBaSlider.style.display = 'none';
+          if (lightboxSideContainer) lightboxSideContainer.style.display = 'grid';
+          updateZoom(0, true);
+        } else {
+          if (lightboxSideContainer) lightboxSideContainer.style.display = 'none';
+          if (lightboxBaSlider) lightboxBaSlider.style.display = 'block';
+
+          if (mode === 'after') {
+            if (modeBtnAfter) modeBtnAfter.classList.add('active');
+            if (lightboxRange) lightboxRange.value = 100;
+            updateLightboxSlider(100);
+          } else if (mode === 'before') {
+            if (modeBtnBefore) modeBtnBefore.classList.add('active');
+            if (lightboxRange) lightboxRange.value = 0;
+            updateLightboxSlider(0);
+          } else {
+            // Default interactive slider
+            if (modeBtnSlider) modeBtnSlider.classList.add('active');
+            if (lightboxRange) lightboxRange.value = 50;
+            updateLightboxSlider(50);
+          }
+        }
+      }
+
+      function openLightbox(key) {
+        const data = TRANSFORMATION_DATA[key];
+        if (!data || !lightboxModal) return;
+        currentLightboxData = data;
+
+        // Populate content
+        if (lightboxCategory) lightboxCategory.textContent = data.categoryBadge || 'Hair Transformation';
+        if (lightboxTitle) lightboxTitle.textContent = data.title;
+        if (lightboxArtisan) lightboxArtisan.textContent = data.artisan;
+        if (lightboxPrice) lightboxPrice.textContent = `Mulai ${data.price}`;
+
+        if (lightboxBookingBtn) {
+          lightboxBookingBtn.href = `booking.html?service=${encodeURIComponent(data.serviceName || data.title)}&stylist=${encodeURIComponent(data.stylistName || 'Fery')}`;
+        }
+
+        // Set images
+        if (lightboxImgAfter) lightboxImgAfter.src = data.afterImg;
+        if (lightboxImgBefore) lightboxImgBefore.src = data.beforeImg;
+        if (lightboxSideBefore) lightboxSideBefore.src = data.beforeImg;
+        if (lightboxSideAfter) lightboxSideAfter.src = data.afterImg;
+
+        // Reset state
+        updateZoom(0, true);
+        setComparisonMode('slider');
+
+        lightboxModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightboxModal) return;
+        lightboxModal.classList.remove('active');
+        document.body.style.overflow = '';
+        updateZoom(0, true);
+      }
+
+      // Range slider listeners
+      if (lightboxRange) {
+        lightboxRange.addEventListener('input', (e) => updateLightboxSlider(e.target.value));
+        lightboxRange.addEventListener('change', (e) => updateLightboxSlider(e.target.value));
+      }
+
+      // Zoom button listeners
+      if (lightboxZoomIn) {
+        lightboxZoomIn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          updateZoom(currentZoomIdx + 1);
+        });
+      }
+
+      if (lightboxZoomOut) {
+        lightboxZoomOut.addEventListener('click', (e) => {
+          e.stopPropagation();
+          updateZoom(currentZoomIdx - 1);
+        });
+      }
+
+      if (lightboxZoomReset) {
+        lightboxZoomReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          updateZoom(0, true);
+        });
+      }
+
+      // Double click to toggle zoom
+      if (lightboxZoomCanvas) {
+        lightboxZoomCanvas.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+          if (currentZoomIdx === 0) {
+            updateZoom(2); // 150%
+          } else {
+            updateZoom(0, true);
+          }
+        });
+
+        // Mouse pan when zoomed in
+        lightboxZoomCanvas.addEventListener('mousedown', (e) => {
+          if (ZOOM_LEVELS[currentZoomIdx] > 1) {
+            isPanning = true;
+            panStartX = e.clientX - panX;
+            panStartY = e.clientY - panY;
+            lightboxZoomCanvas.classList.add('is-dragging');
+          }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isPanning) return;
+          panX = e.clientX - panStartX;
+          panY = e.clientY - panStartY;
+          lightboxZoomCanvas.style.setProperty('--pan-x', `${panX}px`);
+          lightboxZoomCanvas.style.setProperty('--pan-y', `${panY}px`);
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (isPanning) {
+            isPanning = false;
+            lightboxZoomCanvas.classList.remove('is-dragging');
+          }
+        });
+      }
+
+      // Mode tab listeners
+      if (modeBtnSlider) modeBtnSlider.addEventListener('click', () => setComparisonMode('slider'));
+      if (modeBtnSide) modeBtnSide.addEventListener('click', () => setComparisonMode('side'));
+      if (modeBtnAfter) modeBtnAfter.addEventListener('click', () => setComparisonMode('after'));
+      if (modeBtnBefore) modeBtnBefore.addEventListener('click', () => setComparisonMode('before'));
+
+      // Attach zoom buttons on transformation cards
+      document.querySelectorAll('.ba-zoom-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const key = btn.getAttribute('data-zoom-target');
+          openLightbox(key);
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) closeLightbox();
+        });
+      }
+
+      // --- 8. GLOBAL KEYBOARD SHORTCUTS ---
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeFormulaModal();
+          closeLightbox();
+        } else if (lightboxModal && lightboxModal.classList.contains('active')) {
+          if (e.key === '+' || e.key === '=') {
+            updateZoom(currentZoomIdx + 1);
+            e.preventDefault();
+          } else if (e.key === '-' || e.key === '_') {
+            updateZoom(currentZoomIdx - 1);
+            e.preventDefault();
+          } else if (e.key === '0' || e.key === 'r') {
+            updateZoom(0, true);
+            e.preventDefault();
+          } else if (e.key === 'ArrowLeft' && lightboxRange) {
+            const current = Math.max(0, (parseFloat(lightboxRange.value) || 50) - 5);
+            lightboxRange.value = current;
+            updateLightboxSlider(current);
+            e.preventDefault();
+          } else if (e.key === 'ArrowRight' && lightboxRange) {
+            const current = Math.min(100, (parseFloat(lightboxRange.value) || 50) + 5);
+            lightboxRange.value = current;
+            updateLightboxSlider(current);
+            e.preventDefault();
+          }
+        }
+      });
+
+      // --- 9. PER-SERVICE SINGLE-REVIEW CAROUSEL ---
+      const SERVICE_REVIEWS = {
+        'balayage-1': [
+          {
+            author: 'Cindy K., Dau Malang',
+            rating: 5.0,
+            text: '"Rambut asalku hitam pekat kusam, sama Mas Fery dibikin gradasi caramel yang glowing banget tanpa bikin rambut kasar atau pecah-pecah!"'
+          },
+          {
+            author: 'Sinta Larasati, Araya Malang',
+            rating: 5.0,
+            text: '"Sudah 4 bulan tumbuh tapi transisi akarnya tetap halus natural. Benar-benar high maintenance look yang low maintenance perawatannya."'
+          },
+          {
+            author: 'Nadia Pramesti, Soekarno Hatta',
+            rating: 4.9,
+            text: '"Pakai Olaplex bikin hasil bleaching balayage tetap lembut meski rambutku sebelumnya pernah dicat hitam kotak."'
+          }
+        ],
+        'ash-brown-1': [
+          {
+            author: 'Clarissa H., Sawojajar Malang',
+            rating: 4.9,
+            text: '"Paling susah nyari salon di Malang yang bisa bikin ash cokelat dingin tanpa warna karat kemerahan. Mas Aris eksekusinya presisi banget!"'
+          },
+          {
+            author: 'Debby Wijaya, Tidar Malang',
+            rating: 5.0,
+            text: '"Formula charcoal ash-nya adem di kulit kepala, gak perih sama sekali, dan pantulan dinginnya bikin wajah terlihat jauh lebih cerah."'
+          },
+          {
+            author: 'Michelle Tan, Lowokwaru',
+            rating: 4.9,
+            text: '"Setelah 8 minggu warnanya pudar jadi beige lembut yang rapi, bukan oranye tembaga. Puas banget dengan konsultasinya."'
+          }
+        ],
+        'babylights-1': [
+          {
+            author: 'Amanda Putri, Ijen Malang',
+            rating: 5.0,
+            text: '"Babylights-nya rapi banget gak kelihatan belang garis-garis kayak salon jadul. Pas di bawah sinar matahari warnanya berkilau elegan!"'
+          },
+          {
+            author: 'Felicia Chandra, Dieng Malang',
+            rating: 5.0,
+            text: '"Helai halus rambutku langsung berdimensi dan kelihatan lebih bervolume setelah di-weaving mikro oleh Mas Fery."'
+          },
+          {
+            author: 'Tasya Mahendra, Blimbing',
+            rating: 4.9,
+            text: '"Cocok banget buat yang mau tampil lebih terang secara halus untuk kerja maupun acara formal tanpa terlihat mencolok."'
+          }
+        ],
+        'keratin-1': [
+          {
+            author: 'Rachel V., Blimbing Malang',
+            rating: 4.9,
+            text: '"Rambutku tadinya hancur megar akibat catok tiap hari. Setelah di-treatment Mbak Maya, rambut langsung jatuh berkilau seperti kaca tanpa kaku."'
+          },
+          {
+            author: 'Gabriella Santoso, Klojen',
+            rating: 5.0,
+            text: '"Tidak berbau menyengat sama sekali selama proses sealing! Sekarang habis keramas cukup dikeringkan angin sudah jatuh rapi."'
+          },
+          {
+            author: 'Helena Kusuma, Sukarno Hatta',
+            rating: 5.0,
+            text: '"Micro-mist steam-nya menenangkan banget, rambut rusak bekas smoothing lama berubah terasa kenyal dan berat sehat."'
+          }
+        ]
+      };
+
+      function renderStars(score) {
+        const count = Math.round(score || 5);
+        return Array(count).fill('<i class="fa-solid fa-star" aria-hidden="true"></i>').join('');
+      }
+
+      document.querySelectorAll('.card-review-carousel').forEach(container => {
+        const serviceKey = container.getAttribute('data-review-service');
+        const reviews = SERVICE_REVIEWS[serviceKey];
+        if (!reviews || !reviews.length) return;
+
+        let activeIndex = 0;
+
+        container.innerHTML = `
+          <div class="review-slide-content" aria-live="polite">
+            <div class="review-stars-line"></div>
+            <p class="review-quote-text"></p>
+            <div class="client-author-line">
+              <strong class="review-author-name"></strong>
+              <span class="client-verified-tag">Google Verified</span>
+            </div>
+          </div>
+          <div class="review-nav-footer">
+            <span class="review-counter-text tabular-nums"></span>
+            <div class="review-nav-btns">
+              <button type="button" class="review-nav-btn" data-dir="prev" aria-label="Ulasan Sebelumnya">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                <span>Sebelumnya</span>
+              </button>
+              <button type="button" class="review-nav-btn" data-dir="next" aria-label="Ulasan Berikutnya">
+                <span>Berikutnya</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        `;
+
+        const slideEl = container.querySelector('.review-slide-content');
+        const starsEl = container.querySelector('.review-stars-line');
+        const quoteEl = container.querySelector('.review-quote-text');
+        const authorEl = container.querySelector('.review-author-name');
+        const counterEl = container.querySelector('.review-counter-text');
+
+        function drawReview(animate) {
+          const item = reviews[activeIndex];
+          const updateContent = () => {
+            starsEl.innerHTML = `${renderStars(item.rating)} <span class="review-stars-score tabular-nums">${item.rating.toFixed(1)}</span>`;
+            quoteEl.textContent = item.text;
+            authorEl.textContent = `— ${item.author}`;
+            counterEl.textContent = `Ulasan ${activeIndex + 1} dari ${reviews.length}`;
+          };
+
+          if (!animate) {
+            updateContent();
+            return;
+          }
+          slideEl.classList.add('is-switching');
+          setTimeout(() => {
+            updateContent();
+            slideEl.classList.remove('is-switching');
+          }, 140);
+        }
+
+        drawReview(false);
+
+        container.querySelectorAll('.review-nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dir = btn.getAttribute('data-dir');
+            activeIndex = dir === 'prev'
+              ? (activeIndex - 1 + reviews.length) % reviews.length
+              : (activeIndex + 1) % reviews.length;
+            drawReview(true);
+          });
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

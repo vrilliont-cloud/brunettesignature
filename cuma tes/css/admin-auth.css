@@ -1,0 +1,53 @@
+/* ==========================================================================
+   BRUNETTE The Hair Studio & Barbershop - Minimalist Staff Auth CSS
+   ========================================================================== */
+@import url('auth.css');
+
+.quick-role-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.role-chip-btn {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  text-align: center;
+}
+
+.role-chip-btn:hover,
+.role-chip-btn.active {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background-color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.admin-footer-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.82rem;
+}
+
+.admin-footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.admin-footer-links a:hover {
+  color: var(--accent);
+}

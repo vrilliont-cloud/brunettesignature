@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="warm-cream">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRUNETTE The Hair Studio by Fery | Hair Color & Balayage Specialist Malang</title>
+  <meta name="description" content="Salon rambut premium di Malang spesialis Hair Color, Balayage, dan Luxury Hair Treatment oleh Fery. Jl. Kedawung No. 63 Malang.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo-brand">
+        <span class="brand-title">BRUNETTE</span>
+        <span class="brand-sub">The Hair Studio by Fery</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">Filosofi</a></li>
+        <li><a href="#pricelist" class="nav-link">Pricelist</a></li>
+        <li><a href="gallery.html" class="nav-link">Portofolio</a></li>
+        <li><a href="promo.html" class="nav-link">Promo & VIP</a></li>
+        <li><a href="schedule.html" class="nav-link">Jadwal</a></li>
+        <li><a href="#location" class="nav-link">Lokasi</a></li>
+      </ul>
+
+      <!-- Nav Actions (Theme Switcher, Account, Booking CTA) -->
+      <div class="nav-actions">
+        <!-- Interactive Theme Dropdown -->
+        <div class="theme-nav-dropdown">
+          <button type="button" class="theme-btn-trigger" id="theme-btn-trigger" aria-label="Ganti Tema Warna">
+            <span class="theme-dot" id="current-theme-dot"></span>
+            <span id="current-theme-label">Warm</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </button>
+          <div class="theme-menu" id="theme-menu">
+            <button type="button" class="theme-menu-item active" data-set-theme="warm-cream">
+              <span class="dot-preview" style="background-color: #F3E8D7;"></span>
+              <span>Warm</span>
+            </button>
+            <button type="button" class="theme-menu-item" data-set-theme="dark-espresso">
+              <span class="dot-preview" style="background-color: #211A17;"></span>
+              <span>Dark</span>
+            </button>
+            <button type="button" class="theme-menu-item" data-set-theme="clean-minimalist">
+              <span class="dot-preview" style="background-color: #D86A85;"></span>
+              <span>Clean</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="account.html" class="btn btn-secondary btn-sm" title="Portal Klien">
+          <i class="fa-regular fa-user"></i>
+          <span>Akun</span>
+        </a>
+
+        <a href="booking.html" class="btn btn-primary btn-sm">
+          <span>Reservasi</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <!-- Hamburger for Mobile -->
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Buka Menu Navigasi">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE OFF-CANVAS DRAWER -->
+  <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
+  <aside class="mobile-drawer" id="mobile-drawer">
+    <div>
+      <div class="drawer-header">
+        <div class="logo-brand">
+          <span class="brand-title" style="font-size: 1.25rem;">BRUNETTE</span>
+          <span class="brand-sub">The Hair Studio</span>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Tutup Menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <ul class="drawer-nav-list">
+        <li><a href="index.html" class="drawer-nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="#about" class="drawer-nav-link"><i class="fa-solid fa-feather"></i> Filosofi & About</a></li>
+        <li><a href="#pricelist" class="drawer-nav-link"><i class="fa-solid fa-tag"></i> Pricelist</a></li>
+        <li><a href="gallery.html" class="drawer-nav-link"><i class="fa-solid fa-camera-retro"></i> Portofolio</a></li>
+        <li><a href="promo.html" class="drawer-nav-link"><i class="fa-solid fa-gift"></i> Promo & VIP Club</a></li>
+        <li><a href="schedule.html" class="drawer-nav-link"><i class="fa-regular fa-calendar-check"></i> Jadwal Studio</a></li>
+        <li><a href="account.html" class="drawer-nav-link"><i class="fa-regular fa-user"></i> Portal Akun</a></li>
+        <li><a href="#location" class="drawer-nav-link"><i class="fa-solid fa-location-dot"></i> Lokasi Studio</a></li>
+      </ul>
+
+      <!-- Theme Switcher Chips in Drawer -->
+      <div class="drawer-theme-section">
+        <span class="drawer-theme-label">Pilih Tema Studio:</span>
+        <div class="theme-chips">
+          <button type="button" class="theme-chip active" data-set-theme="warm-cream">
+            <span class="dot-preview" style="background-color: #F3E8D7; width: 10px; height: 10px;"></span>
+            <span>Warm</span>
+          </button>
+          <button type="button" class="theme-chip" data-set-theme="dark-espresso">
+            <span class="dot-preview" style="background-color: #211A17; width: 10px; height: 10px;"></span>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-chip" data-set-theme="clean-minimalist">
+            <span class="dot-preview" style="background-color: #D86A85; width: 10px; height: 10px;"></span>
+            <span>Clean</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+      <a href="booking.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+        <i class="fa-solid fa-calendar-day"></i> Booking Jadwal
+      </a>
+    </div>
+  </aside>
+
+  <!-- HERO SECTION (FULLSCREEN 16:9 WITH HALF BLUR & LEFT FADE) -->
+  <header class="hero-16-9-wrap">
+    <!-- 16:9 Aspect Ratio Background with Studio Interior & Brunette Logo -->
+    <div class="hero-16-9-bg">
+      <img src="images/hero-brunette-light.png" class="hero-img-light" alt="Brunette The Hair Studio by Fery Light Interior">
+      <img src="images/hero-brunette-dark.png" class="hero-img-dark" alt="Brunette The Hair Studio by Fery Dark Interior">
+    </div>
+    <!-- Half-blur overlay fading out into the left side for pure typography contrast -->
+    <div class="hero-16-9-overlay"></div>
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="hero-16-9-content">
+        <div class="hero-meta">
+          <span class="badge"><i class="fa-solid fa-crown"></i> Hair Color & Balayage Specialist</span>
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">Malang • Est. 2025</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Artistry in Every Strand, <br>
+          <span class="italic">Effortless Elegance</span> in You.
+        </h1>
+
+        <p class="hero-subtext">
+          Studio rambut privat di pusat kota Malang yang didedikasikan untuk keindahan warna alami, teknik dimensional French Balayage berstandar internasional, dan perawatan keratin restoratif kelas dunia.
+        </p>
+
+        <div class="hero-actions">
+          <a href="booking.html" class="btn btn-primary btn-lg">
+            <span>Reservasi Treatment</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="gallery.html" class="btn btn-outline btn-lg">
+            <i class="fa-regular fa-images"></i>
+            <span>Lihat Transformasi</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">4.9/5.0</span>
+            <span class="stat-label">Google Rating (450+ Review)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">1.800+</span>
+            <span class="stat-label">Balayage Transformations</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Plex Bond Protection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT & PHILOSOPHY SECTION -->
+  <section class="section-padding" id="about" style="border-top: 1px solid var(--border-color);">
+    <div class="container about-grid">
+      <div class="about-images">
+        <div class="about-img-item">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Hair Coloring Craftsmanship">
+        </div>
+        <div class="about-img-item">
+          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80" alt="Balayage Result">
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="section-tag"><i class="fa-solid fa-gem"></i> Filosofi Studio</div>
+        <h2 class="section-title">Harmonisasi Warna Kulit & Kesehatan Batang Rambut</h2>
+        <p class="section-desc">
+          Di <strong>BRUNETTE The Hair Studio</strong>, kami meyakini bahwa pewarnaan rambut bukanlah proses mekanis, melainkan seni kustomisasi individual. Setiap helai rambut memiliki porositas, riwayat kimia, dan undertone yang unik.
+        </p>
+
+        <div class="quote-box">
+          <p>"Warna rambut yang sempurna bukanlah yang paling mencolok, melainkan yang menyatu anggun dengan karakter wajah dan tetap berkilau sehat hingga berbulan-bulan."</p>
+          <div class="quote-author">— Fery, Founder & Senior Colorist</div>
+        </div>
+
+        <p style="font-size: 0.95rem; margin-bottom: 2rem;">
+          Kami hanya menggunakan formula pewarnaan low-ammonia premium asal Italia dan Prancis yang dilengkapi pelindung ikatan disulfida (bond-builder technology). Nikmati sesi konsultasi mendalam dengan segelas espresso segar di ruang privat kami.
+        </p>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="schedule.html" class="btn btn-secondary">
+            <i class="fa-regular fa-clock"></i> Lihat Jam Operasional
+          </a>
+          <a href="booking.html" class="btn btn-primary">
+            <i class="fa-solid fa-calendar-check"></i> Jadwalkan Konsultasi
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PRICELIST SECTION -->
+  <section class="section-padding" id="pricelist" style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-scissors"></i> Menu Perawatan</span>
+        <h2 class="section-title">Daftar Investasi Kecantikan Rambut</h2>
+        <p class="section-desc">Transparan, inklusif konsultasi, dan menggunakan produk kelas atas tanpa biaya tersembunyi.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="price-tabs">
+        <button type="button" class="tab-btn active" data-category="all">Semua Treatment</button>
+        <button type="button" class="tab-btn" data-category="coloring">Hair Coloring & Balayage</button>
+        <button type="button" class="tab-btn" data-category="treatment">Keratin & Scalp Care</button>
+        <button type="button" class="tab-btn" data-category="smoothing">Smoothing & Perm</button>
+        <button type="button" class="tab-btn" data-category="styling">Haircut & Styling</button>
+      </div>
+
+      <!-- Price Cards Grid -->
+      <div class="price-grid">
+        <!-- 1. Signature Balayage -->
+        <div class="price-card" data-category="coloring">
+          <div>
+            <div class="price-card-header">
+              <h3 class="price-card-title">Signature Balayage & Glossing</h3>
+              <span class="price-tag">Rp 1.450k</span>
+            </div>
+            <p class="price-desc">Hand-painted French balayage dengan transisi gradasi seamless tanpa garis patah kasar.</p>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> Free Full Plex Bond Builder</li>
+              <li><i class="fa-solid fa-check"></i> Custom Acidic Gloss Toner</li>
+              <li><i class="fa-solid fa-check"></i> Post-Color Deep Moisture Mask</li>
+              <li><i class="fa-solid fa-check"></i> Signature Blowdry & Waves</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-outline" style="width: 100%;">Pilih Layanan Ini</a>
+        </div>
+
+        <!-- 2. Korean Ash Glossing -->
+        <div class="price-card" data-category="coloring">
+          <div>
+            <div class="price-card-header">
+              <h3 class="price-card-title">Rich Ash Brown & Tone Lock</h3>
+              <span class="price-tag">Rp 850k</span>
+            </div>
+            <p class="price-desc">Pewarnaan satu warna bernuansa cokelat dingin elegan (Cool Espresso, Ash Mocca, Hazelnut).</p>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> Low Ammonia Organic Base</li>
+              <li><i class="fa-solid fa-check"></i> Anti-Brass Undertone Neutralizer</li>
+              <li><i class="fa-solid fa-check"></i> Vitamin Infusion Therapy</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-outline" style="width: 100%;">Pilih Layanan Ini</a>
+        </div>
+
+        <!-- 3. Brazilian Keratin Infusion -->
+        <div class="price-card" data-category="treatment">
+          <div>
+            <div class="price-card-header">
+              <h3 class="price-card-title">Brazilian Keratin Liquid Gold</h3>
+              <span class="price-tag">Rp 950k</span>
+            </div>
+            <p class="price-desc">Menjinakkan rambut megar dan rusak akibat bleaching, mengunci kilau kaca hingga 4 bulan.</p>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> 0% Formaldehyde Safe Formula</li>
+              <li><i class="fa-solid fa-check"></i> Anti-Frizz Anti-Humidity Shield</li>
+              <li><i class="fa-solid fa-check"></i> Silk Protein Sealing Treatment</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-outline" style="width: 100%;">Pilih Layanan Ini</a>
+        </div>
+
+        <!-- 4. Japanese Glass Smoothing -->
+        <div class="price-card" data-category="smoothing">
+          <div>
+            <div class="price-card-header">
+              <h3 class="price-card-title">Tokyo Soft Silky Smoothing</h3>
+              <span class="price-tag">Rp 890k</span>
+            </div>
+            <p class="price-desc">Pelurusan rambut alami dengan efek jatuh natural tanpa kaku seperti sapu lidi.</p>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> Argan Oil Heat Protectant</li>
+              <li><i class="fa-solid fa-check"></i> Natural Volume Retention</li>
+              <li><i class="fa-solid fa-check"></i> Finish Hydration Mist</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-outline" style="width: 100%;">Pilih Layanan Ini</a>
+        </div>
+
+        <!-- 5. Executive Haircut & Blowout -->
+        <div class="price-card" data-category="styling">
+          <div>
+            <div class="price-card-header">
+              <h3 class="price-card-title">Couture Cut by Fery</h3>
+              <span class="price-tag">Rp 250k</span>
+            </div>
+            <p class="price-desc">Potongan rambut presisi yang disesuaikan dengan proporsi bentuk wajah dan tekstur rambut.</p>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> Essential Scalp Detox Wash</li>
+              <li><i class="fa-solid fa-check"></i> Relaxing Head Massage (15 mnt)</li>
+              <li><i class="fa-solid fa-check"></i> Styling & Editorial Blowout</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-outline" style="width: 100%;">Pilih Layanan Ini</a>
+        </div>
+
+        <!-- 6. Hair Spa & Scalp Detox -->
+        <div class="price-card" data-category="treatment">
+          <div>
+            <div class="price-card-header">
+              <h3 class="price-card-title">Spa Detox & Stem Cell Therapy</h3>
+              <span class="price-tag">Rp 450k</span>
+            </div>
+            <p class="price-desc">Pembersihan mendalam residu ketombe dan sebum, menguatkan akar rambut dari kerontokan.</p>
+            <ul class="price-features">
+              <li><i class="fa-solid fa-check"></i> Micro-Mist Steam Capsule</li>
+              <li><i class="fa-solid fa-check"></i> Mint Cooling Scalp Mask</li>
+              <li><i class="fa-solid fa-check"></i> Shoulder & Neck Acupressure</li>
+            </ul>
+          </div>
+          <a href="booking.html" class="btn btn-outline" style="width: 100%;">Pilih Layanan Ini</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF PROFILES SECTION -->
+  <section class="section-padding" id="team" style="border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-crown"></i> Master Artisans</span>
+        <h2 class="section-title">Profil Master Stylist & Colorist</h2>
+        <p class="section-desc">Setiap sentuhan formula dan potongan presisi dikerjakan langsung oleh praktisi berpengalaman bersertifikasi internasional.</p>
+      </div>
+
+      <div class="staff-grid">
+        <!-- Staff 1: Fery -->
+        <div class="staff-card">
+          <div class="staff-img-wrap">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Fery - Founder & Artistic Director">
+          </div>
+          <div class="staff-info">
+            <div>
+              <span class="staff-role">Founder & Director</span>
+              <h3 class="staff-name">Fery</h3>
+              <p class="staff-spec">Sertifikasi Balayage Paris & Tokyo. Spesialis French Balayage, Bleach Correction, dan Color Harmony.</p>
+            </div>
+            <a href="booking.html" class="btn btn-outline btn-sm" style="width: 100%;">Booking Bersama Fery</a>
+          </div>
+        </div>
+
+        <!-- Staff 2: Aris -->
+        <div class="staff-card">
+          <div class="staff-img-wrap">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Aris - Senior Colorist">
+          </div>
+          <div class="staff-info">
+            <div>
+              <span class="staff-role">Senior Colorist</span>
+              <h3 class="staff-name">Aris</h3>
+              <p class="staff-spec">Pakar formulasi warna Cool Ash Browns, Babylights mikro, dan airy layered haircut gaya Korea.</p>
+            </div>
+            <a href="booking.html" class="btn btn-outline btn-sm" style="width: 100%;">Booking Bersama Aris</a>
+          </div>
+        </div>
+
+        <!-- Staff 3: Maya -->
+        <div class="staff-card">
+          <div class="staff-img-wrap">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Maya - Treatment Therapist">
+          </div>
+          <div class="staff-info">
+            <div>
+              <span class="staff-role">Treatment Therapist</span>
+              <h3 class="staff-name">Maya</h3>
+              <p class="staff-spec">Spesialis restorasi keratin Brazilian Liquid Gold, scalp steaming detox, dan relaksasi spa holistik.</p>
+            </div>
+            <a href="booking.html" class="btn btn-outline btn-sm" style="width: 100%;">Booking Bersama Maya</a>
+          </div>
+        </div>
+
+        <!-- Staff 4: Master Rendy -->
+        <div class="staff-card">
+          <div class="staff-img-wrap">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Rendy - Lead Barber Sigura-gura">
+          </div>
+          <div class="staff-info">
+            <div>
+              <span class="staff-role" style="color: var(--text-primary);">Lead Barber (Sigura-gura)</span>
+              <h3 class="staff-name">Master Rendy</h3>
+              <p class="staff-spec">Pakar fade pria, razor sharp line-up, janggut presisi, dan hot towel shave di cabang Sigura-gura.</p>
+            </div>
+            <a href="booking.html" class="btn btn-outline btn-sm" style="width: 100%;">Booking di Barbershop</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW GALERI SECTION -->
+  <section class="section-padding" id="gallery-preview">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-camera-retro"></i> Portofolio & Transformasi</span>
+        <h2 class="section-title">Koleksi Hasil Karya Pilihan</h2>
+        <p class="section-desc">Transformasi nyata dari mahakarya Balayage, Babylights, dan Keratin Treatment oleh Master Colorist Brunette.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+        <!-- Card 1 -->
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;">
+          <div style="position: relative; aspect-ratio: 16/9; overflow: hidden;">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" alt="Smokey Ash Balayage" style="width: 100%; height: 100%; object-fit: cover;">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(33, 26, 23, 0.85); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; backdrop-filter: blur(4px);">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i> Before & After Slider
+            </span>
+            <span style="position: absolute; bottom: 12px; right: 12px; background: var(--bg-primary); color: var(--text-primary); font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px;">
+              <i class="fa-solid fa-star" style="color: #D4A359;"></i> 5.0 (48 review)
+            </span>
+          </div>
+          <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 600; text-transform: uppercase; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.35rem;">Balayage Signature</div>
+              <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">Smokey Ash Brown Balayage</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">Seamless blending tanpa garis patahan kasar dengan teknik freehand painting khas Paris.</p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+              <div>
+                <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Mulai dari</span>
+                <span style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Rp 650.000</span>
+              </div>
+              <a href="gallery.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;">
+          <div style="position: relative; aspect-ratio: 16/9; overflow: hidden;">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Honey Caramel Babylights" style="width: 100%; height: 100%; object-fit: cover;">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(33, 26, 23, 0.85); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; backdrop-filter: blur(4px);">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i> Before & After Slider
+            </span>
+            <span style="position: absolute; bottom: 12px; right: 12px; background: var(--bg-primary); color: var(--text-primary); font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px;">
+              <i class="fa-solid fa-star" style="color: #D4A359;"></i> 4.9 (36 review)
+            </span>
+          </div>
+          <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 600; text-transform: uppercase; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.35rem;">Highlight & Dimensional</div>
+              <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">Honey Caramel Babylights</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">Helai highlight mikro super halus yang memberikan dimensi alami dan kilau keemasan hangat.</p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+              <div>
+                <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Mulai dari</span>
+                <span style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Rp 550.000</span>
+              </div>
+              <a href="gallery.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div style="background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;">
+          <div style="position: relative; aspect-ratio: 16/9; overflow: hidden;">
+            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80" alt="Liquid Keratin Glass Hair" style="width: 100%; height: 100%; object-fit: cover;">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(33, 26, 23, 0.85); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; backdrop-filter: blur(4px);">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i> Before & After Slider
+            </span>
+            <span style="position: absolute; bottom: 12px; right: 12px; background: var(--bg-primary); color: var(--text-primary); font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px;">
+              <i class="fa-solid fa-star" style="color: #D4A359;"></i> 5.0 (52 review)
+            </span>
+          </div>
+          <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 600; text-transform: uppercase; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.35rem;">Intensive Restoration</div>
+              <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">Liquid Keratin Silk Infusion</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem;">Mengunci kutikula rambut yang kering menjadi selembut sutra dengan kilau kaca tahan 3 bulan.</p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+              <div>
+                <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Mulai dari</span>
+                <span style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Rp 480.000</span>
+              </div>
+              <a href="gallery.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="gallery.html" class="btn btn-primary">
+          <i class="fa-solid fa-images"></i> Buka Galeri Lengkap & Fitur Before-After Slider
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION (CAROUSEL MINIMAL 5 REVIEW DAPAT DIGESER) -->
+  <section class="section-padding" style="background-color: var(--bg-surface);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-star"></i> Cerita Klien Asli</span>
+        <h2 class="section-title">Apa Kata Mereka Tentang Brunette</h2>
+        <p class="section-desc">Geser ke kanan dan kiri untuk membaca pengalaman nyata dari klien salon dan barbershop kami di Malang.</p>
+      </div>
+
+      <div class="testi-carousel-container">
+        <div class="testi-track" id="testi-track">
+          <!-- Review 1 -->
+          <div class="testi-slide">
+            <div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"Balayage terbaik di Malang tanpa ragu! Rambutku asalnya kering bekas bleaching di tempat lain, sama Mas Fery dibikinin Ash Mocca tanpa bikin patah. Ruangannya privat dan kopinya enak banget."</p>
+            </div>
+            <div class="client-meta">
+              <img class="client-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Clarissa Hartono">
+              <div>
+                <div class="client-name">Clarissa Hartono</div>
+                <div class="client-treatment">Signature Balayage & Glossing (Kedawung)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="testi-slide">
+            <div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"Keratin treatment di sini juara! Rambut ikal megarku jadi jatuh halus dan berkilau seperti kaca. Sudah 3 bulan warnanya tetap kinclong gak pudar kusam sama sekali."</p>
+            </div>
+            <div class="client-meta">
+              <img class="client-avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Nathania Putri">
+              <div>
+                <div class="client-name">Nathania Putri</div>
+                <div class="client-treatment">Brazilian Keratin Liquid Gold (Kedawung)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="testi-slide">
+            <div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"Barbershop Sigura-gura pelayanannya mantap buat cowok. Potongan fade Mas Rendy detail banget, hot towel shavenya bikin seger dan rileks. Tempatnya adem dan maskulin."</p>
+            </div>
+            <div class="client-meta">
+              <img class="client-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Dimas Anggara">
+              <div>
+                <div class="client-name">Dimas Anggara</div>
+                <div class="client-treatment">Gentlemen Precision Fade (Sigura-gura)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="testi-slide">
+            <div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"Paling susah nyari salon di Malang yang bisa bikin warna cool ash brown tanpa pantulan karat merah. Mas Aris eksekusinya teliti dan gak bikin perih di kulit kepala!"</p>
+            </div>
+            <div class="client-meta">
+              <img class="client-avatar" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&q=80" alt="Rachel Valentina">
+              <div>
+                <div class="client-name">Rachel Valentina</div>
+                <div class="client-treatment">Rich Cool Ash Brown Tone (Kedawung)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 5 -->
+          <div class="testi-slide">
+            <div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"Babylights di Brunette beneran halus mikro! Waktu kena lampu atau matahari outdoor kelihatan berkilau mewah. Konsultasi sama Mas Fery sangat edukatif dan jujur."</p>
+            </div>
+            <div class="client-meta">
+              <img class="client-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Cindy Kusuma">
+              <div>
+                <div class="client-name">Cindy Kusuma</div>
+                <div class="client-treatment">Sun-Kissed Golden Babylights (Kedawung)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 6 -->
+          <div class="testi-slide">
+            <div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"Beard grooming dan black mask di cabang Sigura-gura top tier. Kumis dan janggut jadi rapi simetris, pori-pori wajah bersih. Worth every rupiah!"</p>
+            </div>
+            <div class="client-meta">
+              <img class="client-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Arya Wibisono">
+              <div>
+                <div class="client-name">Arya Wibisono</div>
+                <div class="client-treatment">Beard Line-Up & Black Mask (Sigura-gura)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Navigation Controls -->
+        <div class="carousel-nav-bar">
+          <button type="button" class="carousel-btn" id="testi-prev" aria-label="Review Sebelumnya">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Geser untuk melihat 6 testimoni klien</span>
+          <button type="button" class="carousel-btn" id="testi-next" aria-label="Review Berikutnya">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW PROMO SECTION -->
+  <section class="section-padding" id="promo-preview" style="border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-tags"></i> Penawaran Eksklusif</span>
+        <h2 class="section-title">Promo & Voucher Bulan Ini</h2>
+        <p class="section-desc">Nikmati privilege istimewa untuk kunjungan pertama, paket perawatan bundling, dan diskon komunitas Brunette Malang.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+        <!-- Promo 1 -->
+        <div style="background-color: var(--bg-surface); border: 1px dashed var(--accent); border-radius: var(--radius-md); padding: 1.75rem; position: relative; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="position: absolute; top: -12px; right: 18px; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; text-transform: uppercase;">
+            Klien Baru
+          </div>
+          <div>
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--accent);"><i class="fa-solid fa-sparkles"></i> Welcome Privilege</span>
+            <h3 style="font-size: 1.35rem; font-weight: 700; margin: 0.35rem 0 0.5rem 0; color: var(--text-primary);">Diskon 20% First Balayage</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.25rem;">Berlaku untuk reservasi pertama semua teknik coloring dan balayage di Studio Kedawung.</p>
+          </div>
+          <div style="background-color: var(--bg-primary); padding: 0.85rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">Kode Kupon:</span>
+              <strong style="font-family: monospace; font-size: 1rem; letter-spacing: 0.05em; color: var(--accent);">NEWGLOW20</strong>
+            </div>
+            <a href="booking.html" class="btn btn-primary btn-sm" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">Gunakan</a>
+          </div>
+        </div>
+
+        <!-- Promo 2 -->
+        <div style="background-color: var(--bg-surface); border: 1px dashed var(--accent); border-radius: var(--radius-md); padding: 1.75rem; position: relative; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="position: absolute; top: -12px; right: 18px; background: #2E7D32; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; text-transform: uppercase;">
+            Best Value
+          </div>
+          <div>
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--accent);"><i class="fa-solid fa-gift"></i> Bundling Spesial</span>
+            <h3 style="font-size: 1.35rem; font-weight: 700; margin: 0.35rem 0 0.5rem 0; color: var(--text-primary);">Coloring + Keratin Infusion</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.25rem;">Hemat hingga Rp 250.000 untuk paket kombinasi warna baru sekaligus proteksi keratin instan.</p>
+          </div>
+          <div style="background-color: var(--bg-primary); padding: 0.85rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">Kode Kupon:</span>
+              <strong style="font-family: monospace; font-size: 1rem; letter-spacing: 0.05em; color: var(--accent);">LUXECARE</strong>
+            </div>
+            <a href="booking.html" class="btn btn-primary btn-sm" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">Gunakan</a>
+          </div>
+        </div>
+
+        <!-- Promo 3 -->
+        <div style="background-color: var(--bg-surface); border: 1px dashed var(--accent); border-radius: var(--radius-md); padding: 1.75rem; position: relative; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="position: absolute; top: -12px; right: 18px; background: #C25E00; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; text-transform: uppercase;">
+            Khusus Pria
+          </div>
+          <div>
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--accent);"><i class="fa-solid fa-scissors"></i> Barbershop Sigura-gura</span>
+            <h3 style="font-size: 1.35rem; font-weight: 700; margin: 0.35rem 0 0.5rem 0; color: var(--text-primary);">Gentlemen Taper & Scalp Spa</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.25rem;">Potongan 15% untuk layanan potong rambut fade presisi lengkap dengan hot towel shave.</p>
+          </div>
+          <div style="background-color: var(--bg-primary); padding: 0.85rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">Kode Kupon:</span>
+              <strong style="font-family: monospace; font-size: 1rem; letter-spacing: 0.05em; color: var(--accent);">BARBERPRO</strong>
+            </div>
+            <a href="booking.html" class="btn btn-primary btn-sm" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">Gunakan</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="promo.html" class="btn btn-outline">
+          <i class="fa-solid fa-ticket"></i> Lihat Semua Voucher & Keanggotaan VIP Club
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW JADWAL SECTION -->
+  <section class="section-padding" id="schedule-preview" style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-regular fa-calendar-check"></i> Waktu Operasional & Slot</span>
+        <h2 class="section-title">Jadwal Studio & Ketersediaan Slot</h2>
+        <p class="section-desc">Cek jam operasional harian dan status ketersediaan kursi di Studio Kedawung maupun Barbershop Sigura-gura Malang.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+        <!-- Schedule Card 1: Studio Kedawung -->
+        <div style="background-color: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--text-primary);">Studio Kedawung</h3>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Salon, Balayage & VIP Hijab Suite</span>
+              </div>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(46, 125, 50, 0.15); color: #2E7D32; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 20px;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background-color: #2E7D32;"></span> Buka Hari Ini
+            </span>
+          </div>
+
+          <div style="padding: 1rem; background: var(--bg-surface); border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.85rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span style="color: var(--text-secondary);">Selasa - Minggu:</span>
+              <strong style="color: var(--text-primary);">10:00 - 20:00 WIB</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span style="color: var(--text-secondary);">Senin:</span>
+              <span style="color: var(--text-muted); font-style: italic;">Studio Libur (Maintenance)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-secondary);">Stylist Bertugas:</span>
+              <span style="color: var(--accent); font-weight: 600;">Fery, Aris, Maya</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Slot Kursi Hari Ini:</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);">10:30 WIB</span>
+              <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);">13:00 WIB</span>
+              <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-weight: 700;">15:30 WIB</span>
+              <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);">18:00 WIB</span>
+            </div>
+          </div>
+
+          <a href="booking.html" class="btn btn-outline btn-sm" style="width: 100%;">Reservasi di Kedawung</a>
+        </div>
+
+        <!-- Schedule Card 2: Barbershop Sigura-gura -->
+        <div style="background-color: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                <i class="fa-solid fa-scissors"></i>
+              </div>
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--text-primary);">Barbershop Sigura-gura</h3>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Khusus Pria (Fade, Beard & Hot Towel)</span>
+              </div>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(46, 125, 50, 0.15); color: #2E7D32; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 20px;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background-color: #2E7D32;"></span> Buka Hari Ini
+            </span>
+          </div>
+
+          <div style="padding: 1rem; background: var(--bg-surface); border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.85rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span style="color: var(--text-secondary);">Selasa - Minggu:</span>
+              <strong style="color: var(--text-primary);">10:00 - 21:00 WIB</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span style="color: var(--text-secondary);">Senin:</span>
+              <span style="color: var(--text-muted); font-style: italic;">Cabang Libur (Maintenance)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-secondary);">Barber Bertugas:</span>
+              <span style="color: var(--accent); font-weight: 600;">Master Rendy</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Slot Kursi Hari Ini:</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);">11:00 WIB</span>
+              <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-weight: 700;">14:30 WIB</span>
+              <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);">17:00 WIB</span>
+              <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);">19:30 WIB</span>
+            </div>
+          </div>
+
+          <a href="booking.html" class="btn btn-outline btn-sm" style="width: 100%;">Reservasi di Barbershop</a>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="schedule.html" class="btn btn-primary">
+          <i class="fa-solid fa-calendar-days"></i> Buka Kalender Ketersediaan Bulanan
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section-padding" id="location" style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color);">
+    <div class="container location-grid">
+      <div>
+        <span class="section-tag"><i class="fa-solid fa-building"></i> Studio Sanctuary</span>
+        <h2 class="section-title">Kenyamanan Eksklusif di Jl. Kedawung Malang</h2>
+        <p class="section-desc">
+          Terletak di kawasan tenang dan rindang Kedawung Malang, kami mendesain studio ini sebagai tempat relaksasi pribadi yang jauh dari hiruk pikuk salon bising biasa.
+        </p>
+
+        <div class="amenities-grid">
+          <div class="amenity-card">
+            <i class="fa-solid fa-mug-hot amenity-icon"></i>
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 600;">Artisan Coffee & Matcha</h4>
+              <p style="font-size: 0.8rem; margin: 0;">Espresso bar gratis selama perawatan.</p>
+            </div>
+          </div>
+
+          <div class="amenity-card">
+            <i class="fa-solid fa-door-closed amenity-icon"></i>
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 600;">Private VIP Suite</h4>
+              <p style="font-size: 0.8rem; margin: 0;">Tersedia hijab-friendly room ber-AC.</p>
+            </div>
+          </div>
+
+          <div class="amenity-card">
+            <i class="fa-solid fa-wifi amenity-icon"></i>
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 600;">High-Speed 100Mbps</h4>
+              <p style="font-size: 0.8rem; margin: 0;">Work from studio dengan nyaman.</p>
+            </div>
+          </div>
+
+          <div class="amenity-card">
+            <i class="fa-solid fa-car amenity-icon"></i>
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 600;">Spacious Car Park</h4>
+              <p style="font-size: 0.8rem; margin: 0;">Area parkir mobil aman dan luas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <div style="margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-color);">
+            <p style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--text-primary);">
+              <i class="fa-solid fa-gem" style="color: var(--accent); margin-right: 0.5rem;"></i>
+              Main Atelier: Jl. Kedawung No. 63 Malang (Salon, Balayage, VIP Hijab)
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+              Selasa - Minggu: 10:00 - 20:00 WIB • Kontak: 0812-3456-7890
+            </p>
+          </div>
+
+          <div>
+            <p style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--text-primary);">
+              <i class="fa-solid fa-scissors" style="color: var(--accent); margin-right: 0.5rem;"></i>
+              Khusus Pria: BRUNETTE Barbershop, Jl. Bendungan Sigura-gura No. 18 Malang
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+              Selasa - Minggu: 10:00 - 21:00 WIB • Fade, Beard Grooming, Hot Towel
+            </p>
+          </div>
+
+          <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-diamond-turn-right"></i> Petunjuk Arah Google Maps
+          </a>
+        </div>
+      </div>
+
+      <!-- Google Maps Embed Simulation -->
+      <div class="map-wrapper">
+        <iframe title="Peta Lokasi Brunette Hair Studio Malang" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.468205096531!2d112.62479427500662!3d-7.950482092074003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e788279188e7df7%3A0xb3e71d37e408800!2sJl.%20Kedawung%2C%20Kec.%20Lowokwaru%2C%20Kota%20Malang%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-brand">
+            <span class="brand-title">BRUNETTE</span>
+            <span class="brand-sub">The Hair Studio by Fery</span>
+          </div>
+          <p class="footer-desc">
+            Atelier rambut terkemuka di Malang berdedikasi menciptakan karya warna rambut bernilai estetika tinggi dengan perlindungan kesehatan helai maksimal.
+          </p>
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <a href="https://instagram.com" class="btn btn-secondary btn-sm" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" class="btn btn-secondary btn-sm" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://wa.me/6281234567890" class="btn btn-secondary btn-sm" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigasi Studio</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="#about">Filosofi</a></li>
+            <li><a href="#pricelist">Daftar Harga</a></li>
+            <li><a href="gallery.html">Portofolio & Transformasi</a></li>
+            <li><a href="schedule.html">Jadwal & Kursi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Layanan VIP</h4>
+          <ul class="footer-links">
+            <li><a href="promo.html">Brunette Club & Diskon</a></li>
+            <li><a href="booking.html">Booking Reservasi</a></li>
+            <li><a href="auth.html">Masuk ke Akun Klien</a></li>
+            <li><a href="register.html">Daftar Akun Baru</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Kontak & Reservasi</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-location-dot" style="color: var(--accent); margin-right: 0.5rem;"></i> Jl. Kedawung No. 63 Malang</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fa-brands fa-whatsapp" style="color: var(--accent); margin-right: 0.5rem;"></i> +62 812-3456-7890</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1.25rem;"><i class="fa-regular fa-envelope" style="color: var(--accent); margin-right: 0.5rem;"></i> hello@brunettestudio.id</p>
+          <span class="badge" style="background: var(--bg-primary);"><i class="fa-solid fa-circle-check"></i> Reservasi Diwajibkan H-1</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2025 BRUNETTE The Hair Studio by Fery. All rights reserved.</div>
+        <div>Made with editorial luxury passion • Malang, Indonesia</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Brunette%20Hair%20Studio%20by%20Fery,%20saya%20ingin%20konsultasi%20rambut" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Hubungi WhatsApp Studio">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="warm-cream">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Staf &amp; Admin | BRUNETTE Studio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin-auth.css">
+  <script>
+    (function() {
+      const t = localStorage.getItem('brunette_theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="auth-simple-page">
+
+  <div class="auth-split-container">
+    <div class="auth-form-pane">
+      <a href="index.html" class="auth-back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Beranda</span>
+      </a>
+
+      <div class="auth-shell">
+        <main class="auth-simple-card">
+          <div class="auth-card-head">
+            <h1 class="auth-brand-mark">BRUNETTE</h1>
+            <p class="auth-card-subtitle">Portal Staf &amp; Manajemen</p>
+          </div>
+
+          <div class="quick-role-chips" role="group" aria-label="Pilih Peran Demo Staf">
+            <button type="button" class="role-chip-btn active" onclick="window.setDemo('fery@brunette.id', this)">Fery · Owner</button>
+            <button type="button" class="role-chip-btn" onclick="window.setDemo('nadia.m@brunette.id', this)">Nadia · Manager</button>
+            <button type="button" class="role-chip-btn" onclick="window.setDemo('rendy.barber@brunette.id', this)">Rendy · Barber</button>
+          </div>
+
+          <form id="admin-login-form">
+            <div class="input-group">
+              <label for="admin-email">Email Staf</label>
+              <input type="email" id="admin-email" class="input-minimal" value="fery@brunette.id" required placeholder="nama@brunette.id">
+            </div>
+
+            <div class="input-group">
+              <label for="admin-password">Kata Sandi</label>
+              <div class="input-wrapper">
+                <input type="password" id="admin-password" class="input-minimal input-minimal--pwd" value="admin123" required placeholder="Kata sandi staf">
+                <button type="button" class="pwd-toggle-btn" aria-label="Tampilkan atau sembunyikan kata sandi" onclick="window.toggleAdminPwd(this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="admin-branch">Cabang Otorisasi</label>
+              <select id="admin-branch" class="input-minimal">
+                <option value="all">Semua Cabang</option>
+                <option value="kedawung">Studio Kedawung (Salon)</option>
+                <option value="sigura-gura">Studio Sigura-gura (Barbershop)</option>
+              </select>
+            </div>
+
+            <div id="admin-error-msg" class="auth-error-alert" role="alert">
+              <span id="admin-error-text">Email atau kata sandi staf tidak valid.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit-btn">Masuk Panel Admin</button>
+
+            <div class="auth-muted-hint">
+              Sandi demo staf: <strong>admin123</strong>
+            </div>
+
+            <div class="admin-footer-links">
+              <a href="index.html">Website Utama</a>
+              <a href="auth.html" style="color: var(--accent);">Login Klien</a>
+            </div>
+          </form>
+        </main>
+      </div>
+    </div>
+
+    <aside class="auth-visual-pane" aria-label="Brunette Admin Console Showcase">
+      <img src="images/auth-admin-showcase.jpg" alt="Brunette Admin Console" class="auth-visual-img">
+      <div class="auth-visual-scrim" aria-hidden="true"></div>
+      <div class="auth-visual-top-badge">
+        <div class="auth-laurel-row">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Studio Operations</span>
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="auth-laurel-sub">Manajemen jadwal, kursi &amp; laporan terpadu</div>
+      </div>
+      <div class="auth-visual-stats">
+        <div>
+          <span class="auth-vstat-num">2 Cabang</span>
+          <span class="auth-vstat-label">Kedawung &amp; Sigura</span>
+        </div>
+        <div>
+          <span class="auth-vstat-num">4 Stylist</span>
+          <span class="auth-vstat-label">Master &amp; Senior</span>
+        </div>
+        <div>
+          <span class="auth-vstat-num">Real-Time</span>
+          <span class="auth-vstat-label">Sync Jadwal</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    window.setDemo = function(email, btnEl) {
+      document.getElementById('admin-email').value = email;
+      document.getElementById('admin-password').value = 'admin123';
+      document.querySelectorAll('.role-chip-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    };
+
+    window.toggleAdminPwd = function(btn) {
+      const input = document.getElementById('admin-password');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerHTML = '<i class="fa-regular fa-eye-slash"></i>';
+      } else {
+        input.type = 'password';
+        btn.innerHTML = '<i class="fa-regular fa-eye"></i>';
+      }
+    };
+
+    document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim();
+      const pwd = document.getElementById('admin-password').value;
+      const branch = document.getElementById('admin-branch').value;
+      const errBox = document.getElementById('admin-error-msg');
+      const errText = document.getElementById('admin-error-text');
+
+      if (!email.endsWith('@brunette.id') || pwd !== 'admin123') {
+        errText.textContent = 'Email staf harus domain @brunette.id dan kata sandi sesuai otorisasi.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      errBox.style.display = 'none';
+      const btn = this.querySelector('button[type="submit"]');
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memverifikasi...';
+      btn.disabled = true;
+
+      setTimeout(function() {
+        localStorage.setItem('brunette_admin_session', JSON.stringify({
+          email: email,
+          branch: branch,
+          name: email.includes('fery') ? 'Fery Siswanto' : (email.includes('nadia') ? 'Nadia Pratama' : 'Master Rendy'),
+          role: email.includes('fery') ? 'Super Admin / Owner' : (email.includes('nadia') ? 'Studio Manager' : 'Lead Barber'),
+          loginAt: new Date().toISOString()
+        }));
+        window.location.href = 'admin.html';
+      }, 450);
+    });
+  </script>
+</body>
+</html>
